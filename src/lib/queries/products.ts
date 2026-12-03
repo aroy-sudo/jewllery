@@ -1,8 +1,8 @@
-import { and, desc, eq, ilike, or, type SQL } from 'drizzle-orm';
+import { and, asc, desc, eq, ilike, ne, or, type SQL } from 'drizzle-orm';
 import { connection } from 'next/server';
 import { cache } from 'react';
 import { getDb } from '@/db';
-import { products, type Product, type ProductVariant } from '@/db/schema';
+import { products, productVariants, type Product, type ProductVariant } from '@/db/schema';
 
 export type CatalogProduct = Product & {
   variants: ProductVariant[];
@@ -128,10 +128,80 @@ export const getProductBySlug = cache(
     const product = await db.query.products.findFirst({
       where: and(eq(products.slug, slug), eq(products.isActive, true)),
       with: {
-        variants: true,
+        variants: {
+          orderBy: [asc(productVariants.createdAt)],
+        },
       },
     });
 
     return product ?? null;
   }
 );
+
+/**
+ * Fetches complementary active products for cross-selling ("Complete the Stack"),
+ * prioritizing distinct categories and matching metal finish.
+ */
+export async function getComplementaryProducts(
+  currentProductId: string,
+  currentCategory: string,
+  metalType: string,
+  limit = 3
+): Promise<CatalogProduct[]> {
+  await connection();
+  const db = getDb();
+
+  const rows = await db.query.products.findMany({
+    where: and(eq(products.isActive, true), ne(products.id, currentProductId)),
+    with: {
+      variants: {
+        orderBy: [asc(productVariants.createdAt)],
+      },
+    },
+    orderBy: [desc(products.createdAt)],
+  });
+
+  const withVariants = rows.filter((p) => p.variants.length > 0);
+  const currentCatNorm = currentCategory.trim().toLowerCase();
+  const metalNorm = metalType.trim().toLowerCase();
+
+  const picked: Array<Product & { variants: ProductVariant[] }> = [];
+  const pickedIds = new Set<string>();
+  const pickedCategories = new Set<string>();
+
+  const tryAdd = (
+    candidates: Array<Product & { variants: ProductVariant[] }>,
+    requireDistinctCategory: boolean
+  ) => {
+    for (const item of candidates) {
+      if (picked.length >= limit) break;
+      if (pickedIds.has(item.id)) continue;
+      const cat = item.category.trim().toLowerCase();
+      if (requireDistinctCategory && pickedCategories.has(cat)) continue;
+
+      picked.push(item);
+      pickedIds.add(item.id);
+      pickedCategories.add(cat);
+    }
+  };
+
+  const otherCategories = withVariants.filter(
+    (p) => p.category.trim().toLowerCase() !== currentCatNorm
+  );
+  const otherCatSameMetal = otherCategories.filter(
+    (p) => p.metalType.trim().toLowerCase() === metalNorm
+  );
+
+  // 1. Other categories + matching metal, distinct categories
+  tryAdd(otherCatSameMetal, true);
+  // 2. Other categories + any metal, distinct categories
+  tryAdd(otherCategories, true);
+  // 3. Other categories + matching metal (allow repeat category)
+  tryAdd(otherCatSameMetal, false);
+  // 4. Other categories + any metal
+  tryAdd(otherCategories, false);
+  // 5. Fallback to any remaining active products
+  tryAdd(withVariants, false);
+
+  return picked.slice(0, limit).map(enrichProduct);
+}

@@ -4,10 +4,17 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { Suspense } from 'react';
 import { AddToCartButton } from '@/components/store/add-to-cart-button';
+import { CompleteTheStack } from '@/components/store/CompleteTheStack';
+import { CraftsmanshipAccordion } from '@/components/store/CraftsmanshipAccordion';
+import { PincodeEstimator } from '@/components/store/PincodeEstimator';
 import { ProductGallery } from '@/components/store/product-gallery';
+import { SizeGuideDrawer } from '@/components/store/SizeGuideDrawer';
 import { WishlistButton } from '@/components/store/wishlist-button';
 import { formatINR } from '@/lib/format';
-import { getProductBySlug } from '@/lib/queries/products';
+import {
+  getComplementaryProducts,
+  getProductBySlug,
+} from '@/lib/queries/products';
 
 type ProductPageParams = Promise<{ slug: string }>;
 
@@ -40,12 +47,21 @@ async function ProductDetailContent({ params }: { params: ProductPageParams }) {
     notFound();
   }
 
+  const complementaryProducts = await getComplementaryProducts(
+    product.id,
+    product.category,
+    product.metalType,
+    3
+  );
+
   const defaultVariant = product.variants[0];
   const priceInPaise = defaultVariant?.priceInPaise ?? 0;
   const primaryImage =
     product.images[0] ??
     'https://placehold.co/800x800/F6F1EA/8C6D3F.png?text=Aurelia+Jewellery';
   const variantId = defaultVariant?.id ?? product.id;
+  const guideDefaultTab =
+    product.category.toLowerCase() === 'necklaces' ? 'necklaces' : 'rings';
 
   return (
     <>
@@ -103,10 +119,13 @@ async function ProductDetailContent({ params }: { params: ProductPageParams }) {
               </span>
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <span className="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
-                Metal &amp; Finish
-              </span>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                  Metal &amp; Finish
+                </span>
+                <SizeGuideDrawer defaultTab={guideDefaultTab} />
+              </div>
               <div className="inline-flex w-fit items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-md text-light-on-surface">
                 {product.metalType}
               </div>
@@ -134,37 +153,12 @@ async function ProductDetailContent({ params }: { params: ProductPageParams }) {
               />
             </div>
 
-            {product.careInstructions && (
-              <div className="rounded-md border border-light-outline-variant bg-light-surface-container-low p-5 flex flex-col gap-1.5">
-                <h2 className="font-title text-title-md text-light-on-surface">
-                  Care Instructions
-                </h2>
-                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  {product.careInstructions}
-                </p>
-              </div>
-            )}
+            <PincodeEstimator />
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-light-outline-variant">
-              <div className="rounded-md bg-sand-surface text-on-sand-surface p-3.5 flex flex-col gap-1">
-                <span className="font-label text-label-md">Free insured delivery</span>
-                <span className="font-body text-body-md text-light-on-surface-variant">
-                  Signed for at your door
-                </span>
-              </div>
-              <div className="rounded-md bg-sand-surface text-on-sand-surface p-3.5 flex flex-col gap-1">
-                <span className="font-label text-label-md">30-day returns</span>
-                <span className="font-body text-body-md text-light-on-surface-variant">
-                  Unworn, all tags intact
-                </span>
-              </div>
-              <div className="rounded-md bg-sand-surface text-on-sand-surface p-3.5 flex flex-col gap-1">
-                <span className="font-label text-label-md">Atelier care</span>
-                <span className="font-body text-body-md text-light-on-surface-variant">
-                  Complimentary polishing
-                </span>
-              </div>
-            </div>
+            <CraftsmanshipAccordion
+              metalType={product.metalType}
+              careInstructions={product.careInstructions}
+            />
 
             <div className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -185,6 +179,10 @@ async function ProductDetailContent({ params }: { params: ProductPageParams }) {
           </div>
         </div>
       </section>
+
+      {complementaryProducts.length > 0 && (
+        <CompleteTheStack products={complementaryProducts} />
+      )}
     </>
   );
 }
