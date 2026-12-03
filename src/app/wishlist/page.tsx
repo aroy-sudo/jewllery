@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function WishlistPage() {
   return (
     <>
-      <section className="max-w-[1360px] mx-auto px-5 lg:px-page-margin pt-10 pb-8">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin pt-6 sm:pt-10 pb-6 sm:pb-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-light-outline-variant">
           <div>
             <nav
@@ -34,7 +34,7 @@ export default function WishlistPage() {
         </div>
       </section>
 
-      <section className="max-w-[1360px] mx-auto px-5 lg:px-page-margin pb-20">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin pb-16 sm:pb-20">
         <WishlistView />
       </section>
     </>

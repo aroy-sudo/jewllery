@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFoundPage() {
   return (
-    <section className="bg-light-surface min-h-[70vh] flex items-center justify-center px-5 lg:px-page-margin py-16">
+    <section className="bg-light-surface min-h-[70dvh] flex items-center justify-center px-4 sm:px-5 lg:px-page-margin py-16">
       <div className="max-w-lg w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-8 sm:p-12 text-center flex flex-col items-center gap-5">
         <div className="w-14 h-14 rounded-full bg-sand-surface/45 border border-light-outline-variant text-light-primary flex items-center justify-center">
           <Gem className="w-6 h-6" aria-hidden="true" />

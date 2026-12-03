@@ -37,7 +37,7 @@ async function OrdersHistoryContent() {
   const userOrders = await getUserOrders(userId);
 
   return (
-    <section className="max-w-[960px] mx-auto px-5 lg:px-page-margin py-12 lg:py-16">
+    <section className="max-w-[960px] mx-auto px-4 sm:px-5 lg:px-page-margin py-8 sm:py-12 lg:py-16">
       <div className="flex flex-col gap-3 pb-8 border-b border-light-outline-variant">
         <span className="font-label text-label-md uppercase tracking-widest text-light-secondary">
           Order History
@@ -149,7 +149,7 @@ async function OrdersHistoryContent() {
 
                   <Link
                     href={`/orders/${order.id}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:border-light-primary hover:bg-light-primary hover:text-light-on-primary self-start sm:self-auto"
+                    className="min-h-11 inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:border-light-primary hover:bg-light-primary hover:text-light-on-primary self-stretch sm:self-auto"
                   >
                     <span>View Details →</span>
                   </Link>
@@ -165,7 +165,7 @@ async function OrdersHistoryContent() {
 
 function OrdersSkeleton() {
   return (
-    <section className="max-w-[960px] mx-auto px-5 lg:px-page-margin py-12 lg:py-16">
+    <section className="max-w-[960px] mx-auto px-4 sm:px-5 lg:px-page-margin py-8 sm:py-12 lg:py-16">
       <div className="h-24 w-64 rounded-lg bg-light-surface-container-low animate-pulse mb-8" />
       <div className="flex flex-col gap-6">
         <div className="h-56 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant animate-pulse" />

@@ -70,7 +70,7 @@ function SidebarNavItems({
             key={item.key}
             href={item.href}
             onClick={onNavigate}
-            className={`flex items-center justify-between gap-2.5 rounded-lg px-3.5 py-2.5 font-label text-label-md tracking-wider transition-colors duration-state-change ${
+            className={`min-h-11 flex items-center justify-between gap-2.5 rounded-lg px-3.5 py-2.5 font-label text-label-md tracking-wider transition-colors duration-state-change ${
               active
                 ? 'bg-[#566244] text-white'
                 : 'text-[#45483F] hover:bg-[#EFEEEB] hover:text-[#1B1C1A]'
@@ -162,10 +162,29 @@ function AdminSidebarInner({
     setMounted(true);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileOpen]);
+
   return (
     <>
       {/* Desktop Fixed 240px Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-60 shrink-0 bg-[#FBF9F6] border-r border-[#C6C8BC] sticky top-0 h-screen p-5">
+      <aside className="hidden lg:flex lg:flex-col lg:w-60 shrink-0 bg-[#FBF9F6] border-r border-[#C6C8BC] sticky top-0 h-dvh p-5">
         <Link
           href="/admin"
           className="flex items-center gap-2.5 pb-5 mb-5 border-b border-[#C6C8BC]"
@@ -200,40 +219,46 @@ function AdminSidebarInner({
       </aside>
 
       {/* Mobile Compact Header */}
-      <div className="lg:hidden sticky top-0 z-40 h-16 px-4 bg-[#FBF9F6] border-b border-[#C6C8BC] flex items-center justify-between gap-4">
-        <Link href="/admin" className="flex items-center gap-2">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            className="text-[#566244] shrink-0"
-            aria-hidden="true"
-          >
-            <path d="M12 2L19 9L12 22L5 9L12 2Z" stroke="currentColor" strokeWidth="1.5" />
-            <path d="M5 9H19" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-          <div className="flex flex-col">
-            <span className="font-headline text-title-md tracking-widest uppercase text-[#566244] leading-tight">
-              Aurelia
-            </span>
-            <span className="font-label text-[10px] uppercase tracking-widest text-[#7F552D] leading-tight">
-              Atelier Console
-            </span>
-          </div>
-        </Link>
+      <div className="lg:hidden sticky top-0 z-40 pt-safe bg-[#FBF9F6]/95 backdrop-blur-md border-b border-[#C6C8BC]">
+        <div className="h-14 px-4 flex items-center justify-between gap-4">
+          <Link href="/admin" className="flex items-center gap-2 min-w-0">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="text-[#566244] shrink-0"
+              aria-hidden="true"
+            >
+              <path d="M12 2L19 9L12 22L5 9L12 2Z" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M5 9H19" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+            <div className="flex flex-col min-w-0">
+              <span className="font-headline text-title-md tracking-widest uppercase text-[#566244] leading-tight truncate">
+                Aurelia
+              </span>
+              <span className="font-label text-[10px] uppercase tracking-widest text-[#7F552D] leading-tight truncate">
+                Atelier Console
+              </span>
+            </div>
+          </Link>
 
-        <div className="flex items-center gap-3">
-          {mounted && <UserButton />}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open admin menu"
-            aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#C6C8BC] bg-white text-[#1B1C1A] hover:border-[#566244] transition-colors"
-          >
-            <Menu className="w-4 h-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-2.5 shrink-0">
+            {mounted && (
+              <div className="inline-flex items-center justify-center min-h-11 min-w-11">
+                <UserButton />
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open admin menu"
+              aria-expanded={mobileOpen}
+              className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full border border-[#C6C8BC] bg-white text-[#1B1C1A] hover:border-[#566244] transition-colors"
+            >
+              <Menu className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -252,8 +277,8 @@ function AdminSidebarInner({
             className="fixed inset-0 bg-[#1B1C1A]/40 backdrop-blur-[1px]"
           />
 
-          <div className="relative z-10 w-72 max-w-[85vw] bg-[#FBF9F6] border-r border-[#C6C8BC] h-full p-5 flex flex-col">
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#C6C8BC]">
+          <div className="relative z-10 w-72 max-w-[85vw] bg-[#FBF9F6] border-r border-[#C6C8BC] h-[100dvh] p-5 pt-safe pb-safe flex flex-col overscroll-contain">
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#C6C8BC] shrink-0">
               <div>
                 <span className="font-headline text-title-lg tracking-widest uppercase text-[#566244] block">
                   Aurelia
@@ -266,19 +291,21 @@ function AdminSidebarInner({
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#C6C8BC] text-[#1B1C1A]"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full border border-[#C6C8BC] text-[#1B1C1A]"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <SidebarNavItems
-              pathname={pathname}
-              pendingOrdersCount={pendingOrdersCount}
-              onNavigate={() => setMobileOpen(false)}
-            />
+            <div className="flex-1 overflow-y-auto overscroll-contain flex flex-col">
+              <SidebarNavItems
+                pathname={pathname}
+                pendingOrdersCount={pendingOrdersCount}
+                onNavigate={() => setMobileOpen(false)}
+              />
 
-            <SidebarFooter mounted={mounted} />
+              <SidebarFooter mounted={mounted} />
+            </div>
           </div>
         </div>
       )}
@@ -289,7 +316,7 @@ function AdminSidebarInner({
 function AdminSidebarFallback() {
   return (
     <>
-      <aside className="hidden lg:flex lg:flex-col lg:w-60 shrink-0 bg-[#FBF9F6] border-r border-[#C6C8BC] h-screen p-5">
+      <aside className="hidden lg:flex lg:flex-col lg:w-60 shrink-0 bg-[#FBF9F6] border-r border-[#C6C8BC] h-dvh p-5">
         <div className="h-12 bg-[#EFEEEB] rounded-lg animate-pulse mb-6" />
         <div className="flex flex-col gap-2">
           <div className="h-10 bg-[#EFEEEB] rounded-lg animate-pulse" />

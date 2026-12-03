@@ -6,10 +6,10 @@ export function StoreFooter() {
   return (
     <footer
       id="footer"
-      className="bg-light-primary-container text-light-on-primary-container pt-16 pb-10"
+      className="bg-light-primary-container text-light-on-primary-container pt-12 sm:pt-16 pb-10 pb-safe"
     >
-      <div className="max-w-[1360px] mx-auto px-5 lg:px-page-margin">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-dark-outline-variant">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-dark-outline-variant">
           <div className="lg:col-span-4 flex flex-col gap-4">
             <h3 className="font-headline text-headline-md text-light-on-primary">
               New pieces, first.
@@ -112,15 +112,15 @@ export function StoreFooter() {
           </div>
         </div>
 
-        <div className="py-10 border-b border-dark-outline-variant flex items-center justify-center">
-          <span className="font-headline text-display-lg tracking-widest uppercase text-light-on-primary-container opacity-90">
+        <div className="py-8 sm:py-10 border-b border-dark-outline-variant flex items-center justify-center">
+          <span className="font-headline text-display-md-mobile sm:text-display-lg tracking-widest uppercase text-light-on-primary-container opacity-90">
             AURELIA
           </span>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-md text-light-on-primary-container">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-md text-light-on-primary-container text-center sm:text-left">
           <span>© 2026 Aurelia Fine Jewellery. All rights reserved.</span>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             <Link href="/shop" className="hover:text-light-on-primary">
               Catalogue
             </Link>

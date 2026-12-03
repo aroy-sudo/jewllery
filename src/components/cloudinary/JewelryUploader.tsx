@@ -264,13 +264,13 @@ export function JewelryUploader({
             }}
             placeholder="https://... or aurelia/products/..."
             aria-label="Paste image URL or Cloudinary public ID"
-            className="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            className="flex-1 min-h-11 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-body text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
           />
           <button
             type="button"
             disabled={disabled || !urlInput.trim() || remainingSlots === 0}
             onClick={handleAddPastedUrl}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-50"
+            className="min-h-11 inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-50"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Add URL</span>

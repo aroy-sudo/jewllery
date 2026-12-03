@@ -14,7 +14,7 @@ export function SpinningScrollBadge({
     <a
       href={href}
       aria-label={label}
-      className="group relative inline-flex items-center justify-center w-24 h-24 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+      className="group relative hidden sm:inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
     >
       <motion.svg
         viewBox="0 0 100 100"

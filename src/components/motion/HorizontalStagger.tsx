@@ -23,7 +23,7 @@ export function HorizontalStagger({
       }}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.02 }}
       className={className}
     >
       {children}

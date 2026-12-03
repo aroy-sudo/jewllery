@@ -20,13 +20,13 @@ export function RevenueChart({ data }: { data: DailyRevenuePoint[] }) {
   const svgWidth = data.length * barWidth + (data.length - 1) * gap;
 
   return (
-    <div className="rounded-xl bg-white border border-[#C6C8BC] p-6 flex flex-col gap-5">
+    <div className="rounded-xl bg-white border border-[#C6C8BC] p-4 sm:p-6 flex flex-col gap-5 overflow-hidden">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <span className="font-label text-label-md uppercase tracking-widest text-[#7F552D]">
             14-Day Revenue Trend
           </span>
-          <div className="flex items-baseline gap-3">
+          <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
             <h2 className="font-headline text-headline-md text-[#1B1C1A] tabular-nums">
               {formatINR(total14DayRevenue)}
             </h2>
@@ -39,7 +39,7 @@ export function RevenueChart({ data }: { data: DailyRevenuePoint[] }) {
 
         <div
           aria-live="polite"
-          className="rounded-lg border border-[#C6C8BC] bg-[#FBF9F6] px-3.5 py-2 min-w-[210px]"
+          className="rounded-lg border border-[#C6C8BC] bg-[#FBF9F6] px-3.5 py-2 w-full sm:w-auto sm:min-w-[210px]"
         >
           {activePoint ? (
             <div className="flex flex-col gap-0.5">
@@ -62,7 +62,7 @@ export function RevenueChart({ data }: { data: DailyRevenuePoint[] }) {
                 Daily Breakdown
               </span>
               <span className="font-body text-[12px] text-[#45483F]">
-                Hover a bar to inspect date totals
+                Tap or hover a bar to inspect date totals
               </span>
             </div>
           )}
@@ -70,8 +70,8 @@ export function RevenueChart({ data }: { data: DailyRevenuePoint[] }) {
       </div>
 
       {/* Responsive SVG Bar Chart */}
-      <div className="w-full overflow-x-auto pb-1">
-        <div className="min-w-[460px]">
+      <div className="w-full overflow-x-auto no-scrollbar pb-1">
+        <div className="min-w-[420px] sm:min-w-[460px]">
           <svg
             viewBox={`0 0 ${svgWidth} ${chartHeight + 28}`}
             className="w-full h-48 overflow-visible"
@@ -107,6 +107,9 @@ export function RevenueChart({ data }: { data: DailyRevenuePoint[] }) {
                 <g
                   key={point.dateKey}
                   tabIndex={0}
+                  onClick={() =>
+                    setHoveredIndex((prev) => (prev === index ? null : index))
+                  }
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                   onFocus={() => setHoveredIndex(index)}

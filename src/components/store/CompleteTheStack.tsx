@@ -46,32 +46,32 @@ function StackProductCard({ product }: { product: CatalogProduct }) {
   }
 
   return (
-    <article className="group flex flex-col rounded-md bg-white border border-[#C6C8BC] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#566244]">
+    <article className="group w-[72vw] max-w-[290px] shrink-0 snap-start sm:w-auto sm:max-w-none flex flex-col rounded-md bg-white border border-[#C6C8BC] p-3 sm:p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#566244]">
       <Link
         href={`/products/${product.slug}`}
-        className="relative aspect-square w-full overflow-hidden rounded bg-[#FBF9F6] mb-4 block"
+        className="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded bg-[#FBF9F6] mb-3 sm:mb-4 block"
       >
         <JewelryImage
           src={primaryImage}
           alt={product.title}
-          className="w-full h-full object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-105"
+          className="w-full h-full object-contain p-3 sm:p-4 transition-transform duration-700 ease-out lg:group-hover:scale-105"
         />
       </Link>
 
       <div className="flex-1 flex flex-col gap-1">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[#7F552D]">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-[#7F552D] truncate">
           {product.category} · {product.metalType}
         </span>
         <Link
           href={`/products/${product.slug}`}
-          className="font-title text-title-md text-[#1B1C1A] hover:text-[#566244] transition-colors"
+          className="font-title text-sm sm:text-title-md font-medium line-clamp-2 text-[#1B1C1A] hover:text-[#566244] transition-colors"
         >
           {product.title}
         </Link>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-[#C6C8BC] flex items-center justify-between gap-3">
-        <span className="font-mono text-mono-md text-[#1B1C1A] tabular-nums">
+      <div className="mt-3 sm:mt-4 pt-3 border-t border-[#C6C8BC] flex items-center justify-between gap-2 sm:gap-3">
+        <span className="font-mono text-sm sm:text-mono-md text-[#1B1C1A] tabular-nums">
           {formatINR(primaryVariant.priceInPaise)}
         </span>
 
@@ -79,7 +79,7 @@ function StackProductCard({ product }: { product: CatalogProduct }) {
           type="button"
           whileTap={{ scale: 0.97 }}
           onClick={handleAddToBag}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#566244] text-white px-4 py-2 font-label text-label-md hover:bg-[#6E7B5B] transition-colors duration-state-change"
+          className="min-h-10 inline-flex items-center gap-1.5 rounded-full bg-[#566244] text-white px-3.5 sm:px-4 py-2 font-label text-xs sm:text-label-md hover:bg-[#6E7B5B] transition-colors duration-state-change shrink-0"
         >
           {added ? (
             <>
@@ -108,9 +108,9 @@ export function CompleteTheStack({
   return (
     <section
       aria-labelledby="complete-the-stack-heading"
-      className="max-w-[1360px] mx-auto px-5 lg:px-page-margin py-14 border-t border-[#C6C8BC]"
+      className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin py-10 sm:py-14 border-t border-[#C6C8BC]"
     >
-      <div className="flex flex-col gap-1.5 mb-8">
+      <div className="flex flex-col gap-1.5 mb-6 sm:mb-8">
         <span className="font-mono text-mono-sm uppercase tracking-widest text-[#7F552D]">
           CURATED PAIRINGS
         </span>
@@ -125,7 +125,7 @@ export function CompleteTheStack({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 -mx-4 px-4 pb-2 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
         {products.map((item) => (
           <StackProductCard key={item.id} product={item} />
         ))}

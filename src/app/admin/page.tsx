@@ -204,86 +204,86 @@ async function AdminOverviewContent({
       )}
 
       {/* 4 Executive KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <article className="rounded-xl bg-white border border-[#C6C8BC] p-6 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label text-label-md uppercase tracking-wider text-[#45483F]">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        <article className="rounded-xl bg-white border border-[#C6C8BC] p-4 sm:p-6 flex flex-col gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[11px] sm:text-label-md uppercase tracking-wider text-[#45483F] truncate">
               Net Revenue
             </span>
-            <span className="w-9 h-9 rounded-full bg-[#C7BFA2]/45 text-[#7F552D] flex items-center justify-center">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#C7BFA2]/45 text-[#7F552D] flex items-center justify-center shrink-0">
               <IndianRupee className="w-4 h-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="font-headline text-display-md text-[#1B1C1A] tabular-nums">
+          <p className="font-headline text-headline-md sm:text-display-md text-[#1B1C1A] tabular-nums truncate">
             {formatINR(kpis.netRevenueInPaise)}
           </p>
-          <span className="font-body text-[13px] text-[#45483F]">
+          <span className="font-body text-[12px] sm:text-[13px] text-[#45483F]">
             {kpis.validOrderCount}{' '}
             {kpis.validOrderCount === 1 ? 'valid order' : 'valid orders'} in range
           </span>
         </article>
 
-        <article className="rounded-xl bg-white border border-[#C6C8BC] p-6 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label text-label-md uppercase tracking-wider text-[#45483F]">
+        <article className="rounded-xl bg-white border border-[#C6C8BC] p-4 sm:p-6 flex flex-col gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[11px] sm:text-label-md uppercase tracking-wider text-[#45483F] truncate">
               Orders
             </span>
-            <span className="w-9 h-9 rounded-full bg-[#566244]/12 text-[#566244] flex items-center justify-center">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#566244]/12 text-[#566244] flex items-center justify-center shrink-0">
               <ShoppingBag className="w-4 h-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="font-headline text-display-md text-[#1B1C1A] tabular-nums">
+          <p className="font-headline text-headline-md sm:text-display-md text-[#1B1C1A] tabular-nums">
             {kpis.totalOrdersCount}
           </p>
           <Link
             href="/admin/orders"
-            className="inline-flex items-center gap-1.5 font-body text-[13px] text-[#7F552D] hover:text-[#566244] transition-colors"
+            className="inline-flex items-center gap-1.5 font-body text-[12px] sm:text-[13px] text-[#7F552D] hover:text-[#566244] transition-colors"
           >
-            <span>
+            <span className="truncate">
               {kpis.rangePendingCount} pending in timeframe
             </span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </Link>
         </article>
 
-        <article className="rounded-xl bg-white border border-[#C6C8BC] p-6 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label text-label-md uppercase tracking-wider text-[#45483F]">
+        <article className="rounded-xl bg-white border border-[#C6C8BC] p-4 sm:p-6 flex flex-col gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[11px] sm:text-label-md uppercase tracking-wider text-[#45483F] truncate">
               Average Order Value
             </span>
-            <span className="w-9 h-9 rounded-full bg-[#566244]/12 text-[#566244] flex items-center justify-center">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#566244]/12 text-[#566244] flex items-center justify-center shrink-0">
               <Receipt className="w-4 h-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="font-headline text-display-md text-[#1B1C1A] tabular-nums">
+          <p className="font-headline text-headline-md sm:text-display-md text-[#1B1C1A] tabular-nums truncate">
             {formatINR(kpis.aovInPaise)}
           </p>
-          <span className="font-body text-[13px] text-[#45483F]">
+          <span className="font-body text-[12px] sm:text-[13px] text-[#45483F]">
             Across non-failed orders
           </span>
         </article>
 
-        <article className="rounded-xl bg-white border border-[#C6C8BC] p-6 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <span className="font-label text-label-md uppercase tracking-wider text-[#45483F]">
+        <article className="rounded-xl bg-white border border-[#C6C8BC] p-4 sm:p-6 flex flex-col gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-label text-[11px] sm:text-label-md uppercase tracking-wider text-[#45483F] truncate">
               Active Catalog
             </span>
-            <span className="w-9 h-9 rounded-full bg-success/12 text-success flex items-center justify-center">
+            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-success/12 text-success flex items-center justify-center shrink-0">
               <Gem className="w-4 h-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="font-headline text-display-md text-[#1B1C1A] tabular-nums">
+          <p className="font-headline text-headline-md sm:text-display-md text-[#1B1C1A] tabular-nums">
             {kpis.activeProductsCount}{' '}
-            <span className="text-headline-md text-[#76786E]">
+            <span className="text-title-md sm:text-headline-md text-[#76786E]">
               / {kpis.totalProductsCount}
             </span>
           </p>
           <Link
             href="/admin/products"
-            className="inline-flex items-center gap-1.5 font-body text-[13px] text-[#7F552D] hover:text-[#566244] transition-colors"
+            className="inline-flex items-center gap-1.5 font-body text-[12px] sm:text-[13px] text-[#7F552D] hover:text-[#566244] transition-colors"
           >
-            <span>Manage inventory</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="truncate">Manage inventory</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </Link>
         </article>
       </div>
@@ -514,7 +514,7 @@ function AdminOverviewSkeleton() {
   return (
     <section className="flex flex-col gap-7">
       <div className="h-24 rounded-xl bg-[#EFEEEB] animate-pulse" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         <div className="h-36 rounded-xl bg-white border border-[#C6C8BC] animate-pulse" />
         <div className="h-36 rounded-xl bg-white border border-[#C6C8BC] animate-pulse" />
         <div className="h-36 rounded-xl bg-white border border-[#C6C8BC] animate-pulse" />

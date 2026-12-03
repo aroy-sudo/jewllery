@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search } from 'lucide-react';
-import { useState, type PointerEvent } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
 import { JewelryImage } from '@/components/cloudinary/JewelryImage';
 import { LUXURY_EASE } from '@/components/motion/easing';
 
@@ -37,9 +37,30 @@ export function ProductGallery({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZooming, setIsZooming] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
+  const mobileCarouselRef = useRef<HTMLDivElement>(null);
 
   const currentImage = galleryImages[activeIndex] ?? galleryImages[0];
   const zoomImageSrc = resolveHighResSrc(currentImage);
+
+  function handleMobileScroll() {
+    const el = mobileCarouselRef.current;
+    if (!el || el.clientWidth <= 0) return;
+    const nextIndex = Math.round(el.scrollLeft / el.clientWidth);
+    const clamped = Math.max(0, Math.min(galleryImages.length - 1, nextIndex));
+    if (clamped !== activeIndex) {
+      setActiveIndex(clamped);
+    }
+  }
+
+  function scrollToMobileSlide(idx: number) {
+    const el = mobileCarouselRef.current;
+    setActiveIndex(idx);
+    if (!el) return;
+    el.scrollTo({
+      left: idx * el.clientWidth,
+      behavior: 'smooth',
+    });
+  }
 
   function updateCursorOrigin(e: PointerEvent<HTMLDivElement>) {
     if (e.pointerType !== 'mouse') return;
@@ -76,11 +97,72 @@ export function ProductGallery({
 
   return (
     <div className="lg:col-span-6 flex flex-col gap-4">
+      {/* Mobile Native Touch-Swipe Gallery */}
+      <div className="md:hidden flex flex-col gap-3">
+        <div className="relative rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div
+            ref={mobileCarouselRef}
+            onScroll={handleMobileScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar"
+            aria-label={`${title} image gallery`}
+          >
+            {galleryImages.map((img, idx) => (
+              <div
+                key={`mobile-${img}-${idx}`}
+                className="w-full shrink-0 snap-center aspect-[4/5] flex items-center justify-center p-5"
+              >
+                <JewelryImage
+                  src={img}
+                  alt={`${title} view ${idx + 1}`}
+                  className="w-full h-full object-contain select-none"
+                />
+              </div>
+            ))}
+          </div>
+
+          {galleryImages.length > 1 && (
+            <span className="absolute top-3 right-3 rounded-full bg-sand-surface/95 text-on-sand-surface px-3 py-1 font-mono text-mono-sm tabular-nums pointer-events-none">
+              {activeIndex + 1} / {galleryImages.length}
+            </span>
+          )}
+        </div>
+
+        {galleryImages.length > 1 && (
+          <div
+            className="flex items-center justify-center gap-2"
+            aria-label="Select gallery image"
+          >
+            {galleryImages.map((_, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={`dot-${idx}`}
+                  type="button"
+                  aria-label={`View image ${idx + 1} of ${galleryImages.length}`}
+                  aria-current={isSelected ? 'true' : undefined}
+                  onClick={() => scrollToMobileSlide(idx)}
+                  className="inline-flex items-center justify-center min-h-8 min-w-6"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-state-change ${
+                      isSelected
+                        ? 'w-6 bg-light-primary'
+                        : 'w-2 bg-light-outline-variant'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Gallery with Macro Hover Loupe */}
       <div
         onPointerEnter={handlePointerEnter}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative aspect-square w-full overflow-hidden rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center md:cursor-crosshair"
+        className="hidden md:flex relative aspect-square w-full overflow-hidden rounded-md bg-light-surface-container-lowest border border-light-outline-variant items-center justify-center md:cursor-crosshair"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -123,7 +205,7 @@ export function ProductGallery({
       </div>
 
       {galleryImages.length > 1 && (
-        <div className="grid grid-cols-4 gap-3">
+        <div className="hidden md:grid grid-cols-4 gap-3">
           {galleryImages.map((img, idx) => {
             const isSelected = idx === activeIndex;
             return (

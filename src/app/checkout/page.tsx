@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function CheckoutPage() {
   return (
     <>
-      <section className="max-w-[1360px] mx-auto px-5 lg:px-page-margin pt-10 pb-6">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin pt-6 sm:pt-10 pb-5 sm:pb-6">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant mb-3"
@@ -35,7 +35,7 @@ export default function CheckoutPage() {
         </div>
       </section>
 
-      <section className="max-w-[1360px] mx-auto px-5 lg:px-page-margin pb-20">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin pb-16 sm:pb-20">
         <CheckoutView />
       </section>
     </>

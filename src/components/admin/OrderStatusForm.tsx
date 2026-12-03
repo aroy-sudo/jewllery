@@ -160,7 +160,7 @@ export function OrderStatusForm({
           value={status}
           disabled={isPending}
           onChange={(e) => handleStatusChange(e.target.value as OrderStatus)}
-          className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+          className="min-h-11 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-label text-base sm:text-label-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
         >
           {ORDER_STATUS_LIST.map((option) => (
             <option key={option} value={option}>
@@ -185,7 +185,7 @@ export function OrderStatusForm({
           value={trackingNote}
           onChange={(e) => setTrackingNote(e.target.value)}
           placeholder="e.g., BlueDart AWB #94827104 — Insured Express"
-          className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+          className="min-h-11 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
         />
         <p className="font-body text-[12px] text-light-on-surface-variant">
           Included in the notification email when enabled below (ideal for{' '}

@@ -12,6 +12,8 @@ type AddToCartButtonProps = {
   title: string;
   image: string;
   priceInPaise: number;
+  label?: string;
+  className?: string;
 };
 
 export function AddToCartButton({
@@ -21,6 +23,8 @@ export function AddToCartButton({
   title,
   image,
   priceInPaise,
+  label = 'Add to Cart',
+  className,
 }: AddToCartButtonProps) {
   const [added, setAdded] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -54,17 +58,20 @@ export function AddToCartButton({
       type="button"
       whileTap={{ scale: 0.97 }}
       onClick={handleClick}
-      className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-8 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+      className={
+        className ??
+        'flex-1 min-w-0 sm:min-w-[200px] min-h-11 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 sm:px-8 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary'
+      }
     >
       {added ? (
         <>
-          <Check className="w-4 h-4" aria-hidden="true" />
+          <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Added to Bag ✓</span>
         </>
       ) : (
         <>
-          <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-          <span>Add to Cart</span>
+          <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>{label}</span>
         </>
       )}
     </motion.button>

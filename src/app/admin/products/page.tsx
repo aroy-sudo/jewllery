@@ -71,29 +71,29 @@ async function AdminProductsContent() {
         <>
           {/* Desktop Table */}
           <div className="hidden md:block rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface-container-low/70">
-                    <th className="py-3.5 px-5 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-5 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Thumbnail
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Piece
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Category
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Metal
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Price
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Status
                     </th>
-                    <th className="py-3.5 px-5 text-right font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-5 text-right font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Actions
                     </th>
                   </tr>
@@ -132,10 +132,10 @@ async function AdminProductsContent() {
                             </p>
                           </div>
                         </td>
-                        <td className="py-4 px-4 font-body text-body-md text-light-on-surface capitalize">
+                        <td className="py-4 px-4 font-body text-body-md text-light-on-surface capitalize whitespace-nowrap">
                           {product.category}
                         </td>
-                        <td className="py-4 px-4 font-body text-body-md text-light-on-surface-variant">
+                        <td className="py-4 px-4 font-body text-body-md text-light-on-surface-variant whitespace-nowrap">
                           {product.metalType}
                         </td>
                         <td className="py-4 px-4 font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">

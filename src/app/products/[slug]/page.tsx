@@ -64,37 +64,37 @@ async function ProductDetailContent({ params }: { params: ProductPageParams }) {
     product.category.toLowerCase() === 'necklaces' ? 'necklaces' : 'rings';
 
   return (
-    <>
-      <div className="max-w-[1360px] mx-auto px-5 lg:px-page-margin pt-8 pb-4 flex flex-wrap items-center justify-between gap-4">
+    <div className="pb-24 md:pb-0">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin pt-6 sm:pt-8 pb-3 sm:pb-4 flex flex-wrap items-center justify-between gap-3">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant"
+          className="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant min-w-0"
         >
-          <Link href="/" className="hover:text-light-primary">
+          <Link href="/" className="hover:text-light-primary shrink-0">
             Home
           </Link>
           <span>/</span>
           <Link
             href={`/shop?category=${encodeURIComponent(product.category)}`}
-            className="capitalize hover:text-light-primary"
+            className="capitalize hover:text-light-primary shrink-0"
           >
             {product.category}
           </Link>
           <span>/</span>
-          <span className="text-light-on-surface">{product.title}</span>
+          <span className="text-light-on-surface truncate">{product.title}</span>
         </nav>
 
         <Link
           href="/shop"
-          className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline"
+          className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline shrink-0"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to catalogue</span>
         </Link>
       </div>
 
-      <section className="max-w-[1360px] mx-auto px-5 lg:px-page-margin py-6 lg:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin py-4 sm:py-6 lg:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
           <ProductGallery images={product.images} title={product.title} />
 
           <div className="lg:col-span-6 flex flex-col gap-6">
@@ -183,15 +183,52 @@ async function ProductDetailContent({ params }: { params: ProductPageParams }) {
       {complementaryProducts.length > 0 && (
         <CompleteTheStack products={complementaryProducts} />
       )}
-    </>
+
+      {/* Mobile Thumb-Zone Sticky Action Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-[#FBF9F6]/95 backdrop-blur-md border-t border-[#C6C8BC] px-4 pt-3 pb-safe-sm flex items-center gap-3 shadow-[0_-8px_24px_-12px_rgba(27,28,26,0.18)]">
+        <div className="flex flex-col min-w-0 shrink-0">
+          <span className="font-headline text-title-lg text-light-on-surface tabular-nums leading-tight">
+            {formatINR(priceInPaise)}
+          </span>
+          <span className="font-label text-[11px] text-light-on-surface-variant truncate max-w-[120px]">
+            {product.metalType}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 flex-1 min-w-0">
+          <WishlistButton
+            iconOnly
+            item={{
+              productId: product.id,
+              variantId,
+              slug: product.slug,
+              title: product.title,
+              image: primaryImage,
+              priceInPaise,
+              metalType: product.metalType,
+            }}
+          />
+          <AddToCartButton
+            variantId={variantId}
+            productId={product.id}
+            slug={product.slug}
+            title={product.title}
+            image={primaryImage}
+            priceInPaise={priceInPaise}
+            label="Add to Bag"
+            className="flex-1 min-w-0 min-h-11 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          />
+        </div>
+      </div>
+    </div>
   );
 }
 
 function ProductDetailSkeleton() {
   return (
-    <section className="max-w-[1360px] mx-auto px-5 lg:px-page-margin py-12">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-        <div className="lg:col-span-6 aspect-square rounded-md bg-light-surface-container animate-pulse" />
+    <section className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin py-8 sm:py-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14">
+        <div className="lg:col-span-6 aspect-[4/5] sm:aspect-square rounded-md bg-light-surface-container animate-pulse" />
         <div className="lg:col-span-6 flex flex-col gap-5">
           <div className="h-4 w-24 bg-light-surface-container rounded animate-pulse" />
           <div className="h-12 w-3/4 bg-light-surface-container rounded animate-pulse" />

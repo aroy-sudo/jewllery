@@ -42,12 +42,12 @@ export function HomeReviews() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             aria-label="Previous customer review"
             onClick={() => setIndex((prev) => (prev - 1 + REVIEWS.length) % REVIEWS.length)}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change hover:border-light-primary hover:bg-light-primary hover:text-light-on-primary"
+            className="inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change hover:border-light-primary hover:bg-light-primary hover:text-light-on-primary"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -55,7 +55,7 @@ export function HomeReviews() {
             type="button"
             aria-label="Next customer review"
             onClick={() => setIndex((prev) => (prev + 1) % REVIEWS.length)}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change hover:border-light-primary hover:bg-light-primary hover:text-light-on-primary"
+            className="inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change hover:border-light-primary hover:bg-light-primary hover:text-light-on-primary"
           >
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>

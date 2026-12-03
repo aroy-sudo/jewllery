@@ -47,17 +47,18 @@ export function FooterNewsletterForm() {
         <input
           id="footer-newsletter-email"
           type="email"
+          autoComplete="email"
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
             if (error) setError(null);
           }}
           placeholder="you@example.com"
-          className="flex-1 min-w-0 rounded-full border border-dark-outline-variant bg-light-primary px-5 py-3 text-body-md text-light-on-primary placeholder:text-light-on-primary-container/70 focus:border-light-on-primary focus:outline-none"
+          className="flex-1 min-w-0 min-h-11 rounded-full border border-dark-outline-variant bg-light-primary px-5 py-3 text-base sm:text-body-md text-light-on-primary placeholder:text-light-on-primary-container/70 focus:border-light-on-primary focus:outline-none"
         />
         <button
           type="submit"
-          className="rounded-full bg-light-surface-container-lowest text-light-primary px-6 py-3 font-label text-label-lg text-center transition-colors duration-state-change hover:bg-sand-surface"
+          className="min-h-11 rounded-full bg-light-surface-container-lowest text-light-primary px-6 py-3 font-label text-label-lg text-center transition-colors duration-state-change hover:bg-sand-surface"
         >
           Join List
         </button>

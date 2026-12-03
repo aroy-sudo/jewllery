@@ -49,10 +49,10 @@ async function OrderConfirmationContent({ params }: { params: OrderParams }) {
   const addr = order.shippingAddress;
 
   return (
-    <section className="max-w-[960px] mx-auto px-5 lg:px-page-margin py-12 lg:py-16">
-      <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-10 lg:p-12 flex flex-col gap-8">
+    <section className="max-w-[960px] mx-auto px-4 sm:px-5 lg:px-page-margin py-8 sm:py-12 lg:py-16">
+      <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-10 lg:p-12 flex flex-col gap-6 sm:gap-8">
         {/* Confirmation Header */}
-        <div className="flex flex-col items-center text-center gap-4 pb-8 border-b border-light-outline-variant">
+        <div className="flex flex-col items-center text-center gap-4 pb-6 sm:pb-8 border-b border-light-outline-variant">
           <div className="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
             <Check className="w-7 h-7" aria-hidden="true" />
           </div>
@@ -74,9 +74,9 @@ async function OrderConfirmationContent({ params }: { params: OrderParams }) {
             Placed on {formatOrderDate(order.createdAt)}
           </p>
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-4 py-2 font-body text-body-md text-light-on-surface-variant">
+          <div className="max-w-full inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl sm:rounded-full bg-light-surface-container-low border border-light-outline-variant px-4 py-2 font-body text-body-md text-light-on-surface-variant">
             <Mail className="w-4 h-4 text-light-primary shrink-0" aria-hidden="true" />
-            <span>
+            <span className="break-all">
               A confirmation email has been sent to{' '}
               <strong className="font-medium text-light-on-surface">
                 {order.customerEmail}
@@ -154,12 +154,12 @@ async function OrderConfirmationContent({ params }: { params: OrderParams }) {
 
         {/* Reference & CTA */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-          <span className="font-mono text-mono-sm text-light-on-surface-variant">
+          <span className="font-mono text-mono-sm text-light-on-surface-variant break-all">
             Reference: {order.id}
           </span>
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-7 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container"
+            className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-7 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container shrink-0"
           >
             <span>Continue Shopping</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -172,7 +172,7 @@ async function OrderConfirmationContent({ params }: { params: OrderParams }) {
 
 function OrderConfirmationSkeleton() {
   return (
-    <section className="max-w-[960px] mx-auto px-5 lg:px-page-margin py-12 lg:py-16">
+    <section className="max-w-[960px] mx-auto px-4 sm:px-5 lg:px-page-margin py-8 sm:py-12 lg:py-16">
       <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-10 h-[520px] animate-pulse" />
     </section>
   );

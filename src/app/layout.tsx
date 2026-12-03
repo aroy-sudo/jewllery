@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { ClerkProvider } from '@clerk/nextjs';
 import { shadcn } from '@clerk/ui/themes';
 import { Playfair, Poppins, Spline_Sans_Mono } from 'next/font/google';
@@ -25,6 +25,13 @@ const splineSansMono = Spline_Sans_Mono({
   variable: '--font-spline-mono',
 });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#FBF9F6',
+};
+
 export const metadata: Metadata = {
   title: {
     default: 'Aurelia — Fine Handcrafted Jewellery',
@@ -49,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       id="top"
       className={`${playfair.variable} ${poppins.variable} ${splineSansMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body selection:bg-light-primary selection:text-light-on-primary">
+      <body className="min-h-dvh flex flex-col bg-light-surface text-light-on-surface font-body selection:bg-light-primary selection:text-light-on-primary">
         <ClerkProvider appearance={{ theme: shadcn }}>
           <MotionProvider>
             <StorefrontShell>{children}</StorefrontShell>

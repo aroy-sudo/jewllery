@@ -98,12 +98,12 @@ export function CartPageView() {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-3">
-                  <div className="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-1.5 py-1">
+                  <div className="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-1 py-0.5">
                     <button
                       type="button"
                       aria-label={`Decrease quantity of ${item.title}`}
                       onClick={() => updateQuantity(item.variantId, item.quantity - 1)}
-                      className="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors"
+                      className="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors"
                     >
                       <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -114,7 +114,7 @@ export function CartPageView() {
                       type="button"
                       aria-label={`Increase quantity of ${item.title}`}
                       onClick={() => updateQuantity(item.variantId, item.quantity + 1)}
-                      className="w-7 h-7 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors"
+                      className="min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -123,7 +123,7 @@ export function CartPageView() {
                   <button
                     type="button"
                     onClick={() => removeItem(item.variantId)}
-                    className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-error transition-colors"
+                    className="min-h-10 inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-error transition-colors px-1"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
                     <span>Remove</span>
@@ -182,7 +182,7 @@ export function CartPageView() {
           <motion.div whileTap={{ scale: 0.97 }}>
             <Link
               href="/checkout"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container"
+              className="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -191,7 +191,7 @@ export function CartPageView() {
 
           <Link
             href="/shop"
-            className="w-full text-center rounded-full border border-light-outline-variant py-3 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change"
+            className="w-full min-h-11 inline-flex items-center justify-center text-center rounded-full border border-light-outline-variant py-3 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change"
           >
             Explore Collection
           </Link>

@@ -71,13 +71,13 @@ export function CatalogFilters({
   const normalizedQuery = activeQuery.trim();
 
   return (
-    <div className="pt-6 flex flex-col gap-4">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2.5">
+    <div className="pt-5 sm:pt-6 flex flex-col gap-3.5 sm:gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-2.5 min-w-0">
           <div
             role="tablist"
             aria-label="Filter by category"
-            className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-sand-surface p-1"
+            className="flex overflow-x-auto no-scrollbar gap-1.5 -mx-4 px-4 py-0.5 sm:mx-0 sm:px-1 sm:py-1 sm:inline-flex sm:flex-wrap sm:items-center sm:rounded-full sm:bg-sand-surface"
           >
             {CATEGORIES.map((cat) => {
               const isSelected = normalizedCategory === cat.value;
@@ -92,16 +92,62 @@ export function CatalogFilters({
                     sort: normalizedSort,
                     q: normalizedQuery,
                   })}
-                  className={`rounded-full px-4 py-1.5 font-label text-label-md transition-colors duration-state-change ${
+                  className={`shrink-0 whitespace-nowrap min-h-10 sm:min-h-0 inline-flex items-center rounded-full px-4 py-1.5 font-label text-label-md transition-colors duration-state-change ${
                     isSelected
                       ? 'bg-light-primary text-light-on-primary'
-                      : 'text-on-sand-surface hover:bg-light-surface-container-lowest'
+                      : 'bg-sand-surface/85 sm:bg-transparent text-on-sand-surface hover:bg-light-surface-container-lowest'
                   }`}
                 >
                   {cat.label}
                 </Link>
               );
             })}
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:hidden">
+            <select
+              aria-label="Filter by metal"
+              value={normalizedMetal}
+              onChange={(e) => {
+                router.push(
+                  buildShopHref({
+                    category: normalizedCategory,
+                    metal: e.target.value,
+                    sort: normalizedSort,
+                    q: normalizedQuery,
+                  })
+                );
+              }}
+              className="w-full min-h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-label text-base text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >
+              {METALS.map((metal) => (
+                <option key={metal.value} value={metal.value}>
+                  {metal.label}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Sort pieces"
+              value={normalizedSort}
+              onChange={(e) => {
+                router.push(
+                  buildShopHref({
+                    category: normalizedCategory,
+                    metal: normalizedMetal,
+                    sort: e.target.value,
+                    q: normalizedQuery,
+                  })
+                );
+              }}
+              className="w-full min-h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-label text-base text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            >
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
           </div>
 
           <select
@@ -117,7 +163,7 @@ export function CatalogFilters({
                 })
               );
             }}
-            className="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            className="hidden sm:inline-block rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
           >
             {METALS.map((metal) => (
               <option key={metal.value} value={metal.value}>
@@ -145,7 +191,7 @@ export function CatalogFilters({
                 })
               );
             }}
-            className="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+            className="hidden sm:inline-block rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>

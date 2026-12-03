@@ -145,20 +145,20 @@ async function AdminOrderDetailContent({
               </h2>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface/60">
-                    <th className="py-3 px-6 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3 px-6 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Piece
                     </th>
-                    <th className="py-3 px-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-center">
+                    <th className="py-3 px-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-center whitespace-nowrap">
                       Qty
                     </th>
-                    <th className="py-3 px-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-right">
+                    <th className="py-3 px-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-right whitespace-nowrap">
                       Unit Price
                     </th>
-                    <th className="py-3 px-6 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-right">
+                    <th className="py-3 px-6 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-right whitespace-nowrap">
                       Line Total
                     </th>
                   </tr>
@@ -166,7 +166,7 @@ async function AdminOrderDetailContent({
                 <tbody className="divide-y divide-light-outline-variant">
                   {order.items.map((item) => (
                     <tr key={item.id}>
-                      <td className="py-4 px-6">
+                      <td className="py-4 px-6 whitespace-nowrap">
                         <p className="font-title text-title-md text-light-on-surface">
                           {item.productTitleSnapshot}
                         </p>
@@ -174,7 +174,7 @@ async function AdminOrderDetailContent({
                           {item.variantSpecsSnapshot}
                         </p>
                       </td>
-                      <td className="py-4 px-3 text-center font-mono text-mono-md text-light-on-surface tabular-nums">
+                      <td className="py-4 px-3 text-center font-mono text-mono-md text-light-on-surface tabular-nums whitespace-nowrap">
                         {item.quantity}
                       </td>
                       <td className="py-4 px-3 text-right font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">

@@ -88,7 +88,7 @@ export function WishlistView() {
               whileTap={{ scale: 0.92 }}
               aria-label={`Remove ${item.title} from wishlist`}
               onClick={() => removeItem(item.productId)}
-              className="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:border-light-error hover:text-light-error transition-colors"
+              className="absolute top-2.5 right-2.5 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:w-9 sm:h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:border-light-error hover:text-light-error transition-colors"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </motion.button>
@@ -114,7 +114,7 @@ export function WishlistView() {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => handleMoveToCart(item)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-primary-container"
+              className="flex-1 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-primary-container"
             >
               <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Move to Cart</span>
@@ -123,7 +123,7 @@ export function WishlistView() {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => removeItem(item.productId)}
-              className="rounded-full border border-light-outline-variant px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:border-light-error hover:text-light-error transition-colors"
+              className="min-h-11 rounded-full border border-light-outline-variant px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:border-light-error hover:text-light-error transition-colors"
             >
               Remove
             </motion.button>

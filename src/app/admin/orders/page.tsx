@@ -138,12 +138,12 @@ async function AdminOrdersContent({
                 defaultValue={query}
                 placeholder="Search #ID, email, or phone..."
                 aria-label="Search orders by ID prefix, email, or phone"
-                className="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+                className="w-full min-h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2 font-body text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
               />
             </div>
             <button
               type="submit"
-              className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-md uppercase tracking-wider hover:bg-light-primary-container transition-colors"
+              className="min-h-11 rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-md uppercase tracking-wider hover:bg-light-primary-container transition-colors shrink-0"
             >
               Search
             </button>
@@ -151,7 +151,7 @@ async function AdminOrdersContent({
               <Link
                 href="/admin/orders"
                 aria-label="Reset filters"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 sm:w-9 sm:h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors shrink-0"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </Link>
@@ -160,7 +160,7 @@ async function AdminOrdersContent({
 
           <a
             href={exportHref}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-md uppercase tracking-wider text-light-on-surface hover:border-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap self-start sm:self-auto"
+            className="min-h-11 inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-md uppercase tracking-wider text-light-on-surface hover:border-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap self-start sm:self-auto"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Export CSV</span>
@@ -172,7 +172,7 @@ async function AdminOrdersContent({
       <div
         role="tablist"
         aria-label="Filter orders by status"
-        className="flex flex-wrap items-center gap-2"
+        className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5"
       >
         {statusTabs.map((tab) => {
           const isSelected = activeStatus === tab;
@@ -182,7 +182,7 @@ async function AdminOrdersContent({
               role="tab"
               aria-selected={isSelected}
               href={buildOrdersHref({ status: tab, q: query })}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-label text-label-md transition-colors duration-state-change ${
+              className={`shrink-0 whitespace-nowrap min-h-10 sm:min-h-0 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-label text-label-md transition-colors duration-state-change ${
                 isSelected
                   ? 'border-light-primary bg-light-primary text-light-on-primary'
                   : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:border-light-primary hover:text-light-on-surface'
@@ -232,26 +232,26 @@ async function AdminOrdersContent({
         <>
           {/* Desktop Table */}
           <div className="hidden lg:block rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface-container-low/70">
-                    <th className="py-3.5 px-5 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-5 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Order Ref
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Customer
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Items
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Total
                     </th>
-                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-4 font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Status
                     </th>
-                    <th className="py-3.5 px-5 text-right font-label text-label-md uppercase tracking-wider text-light-on-surface-variant">
+                    <th className="py-3.5 px-5 text-right font-label text-label-md uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                       Actions
                     </th>
                   </tr>

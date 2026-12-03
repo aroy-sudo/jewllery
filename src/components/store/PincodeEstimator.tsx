@@ -111,6 +111,8 @@ export function PincodeEstimator() {
           <input
             type="text"
             inputMode="numeric"
+            pattern="[0-9]*"
+            autoComplete="postal-code"
             maxLength={6}
             value={pincodeInput}
             onChange={(e) => {
@@ -120,12 +122,12 @@ export function PincodeEstimator() {
             }}
             placeholder="Enter 6-digit pincode"
             aria-label="Enter 6-digit pincode"
-            className="w-full rounded-full border border-[#C6C8BC] bg-white pl-9 pr-4 py-2 font-mono text-mono-sm text-[#1B1C1A] placeholder:text-[#76786E] focus:border-[#566244] focus:ring-1 focus:ring-[#566244] outline-none"
+            className="w-full min-h-11 rounded-full border border-[#C6C8BC] bg-white pl-9 pr-4 py-2 font-mono text-base sm:text-mono-sm text-[#1B1C1A] placeholder:text-[#76786E] focus:border-[#566244] focus:ring-1 focus:ring-[#566244] outline-none"
           />
         </div>
         <button
           type="submit"
-          className="rounded-full border border-[#566244] bg-white text-[#566244] px-5 py-2 font-label text-label-md hover:bg-[#566244] hover:text-white transition-colors duration-state-change shrink-0"
+          className="min-h-11 rounded-full border border-[#566244] bg-white text-[#566244] px-5 py-2 font-label text-label-md hover:bg-[#566244] hover:text-white transition-colors duration-state-change shrink-0"
         >
           Check
         </button>

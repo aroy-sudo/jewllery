@@ -33,14 +33,14 @@ async function HydratedFeaturedArrivals() {
 
 function FeaturedBandSkeleton() {
   return (
-    <section className="bg-light-primary-container py-16 lg:py-20">
-      <div className="max-w-[1360px] mx-auto px-5 lg:px-page-margin">
-        <div className="h-12 w-72 rounded bg-light-primary/60 mb-10 animate-pulse" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <section className="bg-light-primary-container py-12 sm:py-16 lg:py-20">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin">
+        <div className="h-12 w-72 max-w-full rounded bg-light-primary/60 mb-8 sm:mb-10 animate-pulse" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {Array.from({ length: 4 }).map((_, idx) => (
             <div
               key={idx}
-              className="rounded-md bg-light-surface-container-lowest/90 p-4 h-[380px] animate-pulse"
+              className="rounded-md bg-light-surface-container-lowest/90 p-4 h-[280px] sm:h-[380px] animate-pulse"
             />
           ))}
         </div>
@@ -60,7 +60,7 @@ export default function HomePage() {
       <section className="border-y border-light-outline-variant bg-sand-surface text-on-sand-surface">
         <FadeIn
           delay={0.1}
-          className="max-w-[1360px] mx-auto px-5 lg:px-page-margin py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+          className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin py-7 sm:py-8 grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-8"
         >
           <div className="flex flex-col gap-1">
             <span className="font-headline text-headline-lg-mobile lg:text-headline-lg tabular-nums text-light-primary">
@@ -100,9 +100,9 @@ export default function HomePage() {
       {/* Discover Jewellery Collection (Staggered Editorial Layout + Parallax) */}
       <section
         id="collections"
-        className="max-w-[1360px] mx-auto px-5 lg:px-page-margin py-16 lg:py-24"
+        className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin py-12 sm:py-16 lg:py-24"
       >
-        <div className="text-center max-w-xl mx-auto pb-12 lg:pb-16">
+        <div className="text-center max-w-xl mx-auto pb-10 sm:pb-12 lg:pb-16">
           <RevealText delay={0.1}>
             <h2 className="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
               Discover Jewellery Collection
@@ -110,7 +110,7 @@ export default function HomePage() {
           </RevealText>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-14 lg:gap-x-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 sm:gap-y-14 lg:gap-x-10 items-center">
           {/* Left Column: Rings for Joyful Connection */}
           <div className="lg:col-span-6 lg:pt-28">
             <ParallaxCard offset={24}>
@@ -212,8 +212,8 @@ export default function HomePage() {
       </Suspense>
 
       {/* Atelier Heritage Section (Exact Stitch Arch-Topped Photo) */}
-      <section id="atelier" className="max-w-[1360px] mx-auto px-5 lg:px-page-margin py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <section id="atelier" className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
             <ImageReveal delay={0.15} duration={1.15}>
               <div className="overflow-hidden rounded-t-full rounded-b-md bg-sand-surface border border-light-outline-variant aspect-[4/3]">
@@ -262,10 +262,10 @@ export default function HomePage() {
       {/* Customer Review Section */}
       <section
         id="reviews"
-        className="border-t border-light-outline-variant bg-sand-surface text-on-sand-surface py-16 lg:py-20"
+        className="border-t border-light-outline-variant bg-sand-surface text-on-sand-surface py-12 sm:py-16 lg:py-20"
       >
-        <div className="max-w-[1360px] mx-auto px-5 lg:px-page-margin">
-          <FadeIn className="text-center mb-12">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin">
+          <FadeIn className="text-center mb-8 sm:mb-12">
             <span className="font-label text-label-md uppercase tracking-widest text-on-sand-surface">
               Verified Buyers
             </span>
@@ -293,9 +293,9 @@ export default function HomePage() {
       </section>
 
       {/* High-Contrast Call-to-Action Banner */}
-      <section className="max-w-[1360px] mx-auto px-5 lg:px-page-margin py-16 lg:py-20">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin py-12 sm:py-16 lg:py-20">
         <FadeIn>
-          <div className="rounded-xl bg-light-primary-container text-light-on-primary-container p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="rounded-xl bg-light-primary-container text-light-on-primary-container p-6 sm:p-12 lg:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
             <div className="max-w-xl flex flex-col gap-3">
               <span className="font-label text-label-md uppercase tracking-widest text-light-on-primary-container">
                 Bespoke &amp; Concierge
@@ -303,7 +303,7 @@ export default function HomePage() {
               <h2 className="font-headline text-display-md-mobile lg:text-display-md text-light-on-primary text-balance">
                 Find the Piece Made for Your Moment
               </h2>
-              <p className="font-body text-body-lg text-light-on-primary-container text-pretty">
+              <p className="font-body text-body-md sm:text-body-lg text-light-on-primary-container text-pretty">
                 Share your inspiration or ring size with our gemologists for tailored
                 recommendations, complimentary sizing, and insured express delivery.
               </p>
@@ -311,7 +311,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/shop"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-primary px-7 py-3.5 font-label text-label-lg transition-all duration-state-change hover:bg-sand-surface active:scale-[0.97]"
+                className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-primary px-7 py-3.5 font-label text-label-lg transition-all duration-state-change hover:bg-sand-surface active:scale-[0.97]"
               >
                 <span>Shop the collection</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -322,7 +322,7 @@ export default function HomePage() {
       </section>
 
       {/* Contact Us (Exact Stitch Socials Row) */}
-      <section id="contact" className="max-w-[1360px] mx-auto px-5 lg:px-page-margin pb-16 lg:pb-20">
+      <section id="contact" className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin pb-12 sm:pb-16 lg:pb-20">
         <FadeIn>
           <div className="pt-12 border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex flex-col gap-1">

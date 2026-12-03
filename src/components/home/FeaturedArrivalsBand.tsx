@@ -44,10 +44,10 @@ export function FeaturedArrivalsBand({
   return (
     <section
       id="catalogue"
-      className="bg-light-primary-container text-light-on-primary-container py-16 lg:py-20 overflow-x-hidden"
+      className="bg-light-primary-container text-light-on-primary-container py-12 sm:py-16 lg:py-20 overflow-x-clip"
     >
-      <div className="max-w-[1360px] mx-auto px-5 lg:px-page-margin">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-5 lg:px-page-margin">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 pb-6 sm:pb-8">
           <div>
             <span className="font-label text-label-md uppercase tracking-widest text-light-on-primary-container">
               Season Edit
@@ -59,11 +59,11 @@ export function FeaturedArrivalsBand({
             </RevealText>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 min-w-0">
             <div
               role="tablist"
               aria-label="Filter jewellery catalogue"
-              className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-light-primary p-1.5 border border-dark-outline-variant"
+              className="flex overflow-x-auto no-scrollbar gap-2 -mx-4 px-4 py-0.5 sm:mx-0 sm:px-1.5 sm:py-1.5 sm:inline-flex sm:flex-wrap sm:items-center sm:gap-1.5 sm:rounded-full sm:bg-light-primary sm:border sm:border-dark-outline-variant"
             >
               {TABS.map((tab) => {
                 const isSelected = activeTab === tab.value;
@@ -74,10 +74,10 @@ export function FeaturedArrivalsBand({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveTab(tab.value)}
-                    className={`rounded-full px-4 py-2 font-label text-label-md transition-colors duration-state-change ${
+                    className={`shrink-0 whitespace-nowrap min-h-10 sm:min-h-0 rounded-full px-4 py-2 font-label text-label-md transition-colors duration-state-change ${
                       isSelected
                         ? 'bg-light-surface-container-lowest text-light-primary'
-                        : 'text-light-on-primary-container hover:text-light-on-primary'
+                        : 'bg-light-primary/80 border border-dark-outline-variant/60 sm:bg-transparent sm:border-0 text-light-on-primary-container hover:text-light-on-primary'
                     }`}
                   >
                     {tab.label}
@@ -118,14 +118,17 @@ export function FeaturedArrivalsBand({
         ) : (
           <div
             ref={trackRef}
-            className="overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:block pb-2 no-scrollbar"
           >
             <HorizontalStagger
               key={activeTab}
-              className="grid grid-flow-col auto-cols-[82%] sm:auto-cols-[calc(50%-12px)] lg:auto-cols-[calc(25%-18px)] gap-6 items-stretch"
+              className="flex gap-3.5 w-max sm:w-auto sm:grid sm:grid-flow-col sm:auto-cols-[calc(50%-12px)] lg:auto-cols-[calc(25%-18px)] sm:gap-6 items-stretch"
             >
               {visibleProducts.map((product) => (
-                <HorizontalStaggerItem key={product.id} className="flex">
+                <HorizontalStaggerItem
+                  key={product.id}
+                  className="w-[74vw] max-w-[290px] shrink-0 snap-start sm:w-full sm:max-w-none flex"
+                >
                   <div className="w-full flex">
                     <ProductCard product={product} />
                   </div>
@@ -135,11 +138,11 @@ export function FeaturedArrivalsBand({
           </div>
         )}
 
-        <div className="pt-10 flex justify-center">
-          <motion.div whileTap={{ scale: 0.97 }}>
+        <div className="pt-8 sm:pt-10 flex justify-center">
+          <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
             <Link
               href={activeTab === 'all' ? '/shop' : `/shop?category=${activeTab}`}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-primary px-7 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-sand-surface"
+              className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-primary px-7 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-sand-surface"
             >
               <span>Browse full catalogue</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

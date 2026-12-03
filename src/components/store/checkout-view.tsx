@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronDown,
   Loader2,
   Lock,
   RefreshCw,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { JewelryImage } from '@/components/cloudinary/JewelryImage';
+import { LUXURY_EASE } from '@/components/motion/easing';
 import { formatINR } from '@/lib/format';
 import { selectCartTotals, useCartStore } from '@/store/useCartStore';
 
@@ -140,6 +142,7 @@ export function CheckoutView() {
   const [form, setForm] = useState<ShippingFormState>(INITIAL_FORM);
   const [error, setError] = useState<string | null>(null);
   const [phase, setPhase] = useState<'idle' | 'creating' | 'verifying' | 'redirecting'>('idle');
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
 
   const items = useCartStore((s) => s.items);
   const isBusy = phase !== 'idle';
@@ -381,9 +384,79 @@ export function CheckoutView() {
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-start pb-safe lg:pb-0">
+      {/* Mobile Collapsible Order Summary Accordion (< lg) */}
+      <div className="lg:hidden rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+        <button
+          type="button"
+          aria-expanded={mobileSummaryOpen}
+          aria-controls="mobile-checkout-summary"
+          onClick={() => setMobileSummaryOpen((prev) => !prev)}
+          className="w-full min-h-12 px-4 py-3.5 flex items-center justify-between gap-3 text-left bg-light-surface-container-low/60"
+        >
+          <span className="flex items-center gap-2 min-w-0">
+            <ShoppingBag className="w-4 h-4 text-light-primary shrink-0" aria-hidden="true" />
+            <span className="font-label text-label-lg text-light-on-surface truncate">
+              {mobileSummaryOpen ? 'Hide Order Summary' : 'Show Order Summary'} · {totalCount}{' '}
+              {totalCount === 1 ? 'piece' : 'pieces'}
+            </span>
+            <ChevronDown
+              className={`w-4 h-4 text-light-on-surface-variant shrink-0 transition-transform duration-200 ${
+                mobileSummaryOpen ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </span>
+          <span className="font-headline text-title-lg text-light-on-surface tabular-nums shrink-0">
+            {formatINR(subtotalInPaise)}
+          </span>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {mobileSummaryOpen && (
+            <motion.div
+              id="mobile-checkout-summary"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: LUXURY_EASE }}
+              className="overflow-hidden border-t border-light-outline-variant"
+            >
+              <div className="px-4 py-3 flex flex-col divide-y divide-light-outline-variant">
+                {items.map((item) => (
+                  <div key={`mobile-${item.variantId}`} className="py-3 flex items-center gap-3">
+                    <div className="w-12 h-12 shrink-0 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex items-center justify-center">
+                      <JewelryImage
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-contain p-1"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-title text-sm font-medium text-light-on-surface truncate">
+                        {item.title}
+                      </p>
+                      <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                        Qty {item.quantity}
+                      </p>
+                    </div>
+                    <span className="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0">
+                      {formatINR(item.priceInPaise * item.quantity)}
+                    </span>
+                  </div>
+                ))}
+                <div className="pt-3 pb-1 flex items-center justify-between font-body text-body-md">
+                  <span className="text-light-on-surface-variant">Insured express delivery</span>
+                  <span className="font-label text-label-md text-light-primary">Complimentary</span>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
       {/* Left Column: Shipping Details Form */}
-      <div className="lg:col-span-7 flex flex-col gap-6">
+      <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="font-headline text-headline-md text-light-on-surface">
@@ -403,17 +476,18 @@ export function CheckoutView() {
         </div>
 
         <form id="checkout-shipping-form" onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             <label className="sm:col-span-2 flex flex-col gap-1.5">
               <span className="font-label text-label-md text-light-on-surface">Full Name *</span>
               <input
                 type="text"
                 required
+                autoComplete="name"
                 disabled={isBusy}
                 placeholder="Aarav Sharma"
                 value={form.fullName}
                 onChange={(e) => updateField('fullName', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
 
@@ -422,11 +496,13 @@ export function CheckoutView() {
               <input
                 type="email"
                 required
+                autoComplete="email"
+                inputMode="email"
                 disabled={isBusy}
                 placeholder="you@example.com"
                 value={form.email}
                 onChange={(e) => updateField('email', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
 
@@ -435,12 +511,13 @@ export function CheckoutView() {
               <input
                 type="tel"
                 required
+                autoComplete="tel"
                 disabled={isBusy}
                 inputMode="tel"
                 placeholder="+91 98765 43210"
                 value={form.phone}
                 onChange={(e) => updateField('phone', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-mono text-base sm:text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
 
@@ -451,11 +528,12 @@ export function CheckoutView() {
               <input
                 type="text"
                 required
+                autoComplete="street-address"
                 disabled={isBusy}
                 placeholder="Flat / House No., Building, Street"
                 value={form.line1}
                 onChange={(e) => updateField('line1', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
 
@@ -465,11 +543,12 @@ export function CheckoutView() {
               </span>
               <input
                 type="text"
+                autoComplete="address-line2"
                 disabled={isBusy}
                 placeholder="Landmark, Locality"
                 value={form.line2}
                 onChange={(e) => updateField('line2', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
 
@@ -478,11 +557,12 @@ export function CheckoutView() {
               <input
                 type="text"
                 required
+                autoComplete="address-level2"
                 disabled={isBusy}
                 placeholder="Mumbai"
                 value={form.city}
                 onChange={(e) => updateField('city', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
 
@@ -491,11 +571,12 @@ export function CheckoutView() {
               <input
                 type="text"
                 required
+                autoComplete="address-level1"
                 disabled={isBusy}
                 placeholder="Maharashtra"
                 value={form.state}
                 onChange={(e) => updateField('state', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
 
@@ -504,12 +585,14 @@ export function CheckoutView() {
               <input
                 type="text"
                 required
+                autoComplete="postal-code"
                 disabled={isBusy}
                 inputMode="numeric"
+                pattern="[0-9]*"
                 placeholder="400001"
                 value={form.pincode}
                 onChange={(e) => updateField('pincode', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-mono text-base sm:text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
 
@@ -518,10 +601,11 @@ export function CheckoutView() {
               <input
                 type="text"
                 required
+                autoComplete="country-name"
                 disabled={isBusy}
                 value={form.country}
                 onChange={(e) => updateField('country', e.target.value)}
-                className="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
+                className="w-full min-h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none disabled:opacity-60"
               />
             </label>
           </div>
@@ -539,12 +623,12 @@ export function CheckoutView() {
 
       {/* Right Column: Live Order Summary Panel */}
       <aside className="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-28">
-        <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8 flex flex-col gap-5">
-          <h2 className="font-headline text-headline-md text-light-on-surface">
+        <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-8 flex flex-col gap-5">
+          <h2 className="hidden lg:block font-headline text-headline-md text-light-on-surface">
             Order Summary
           </h2>
 
-          <div className="flex flex-col divide-y divide-light-outline-variant border-b border-light-outline-variant">
+          <div className="hidden lg:flex flex-col divide-y divide-light-outline-variant border-b border-light-outline-variant">
             {items.map((item) => (
               <div key={item.variantId} className="py-3.5 flex items-center gap-3.5">
                 <div className="w-14 h-14 shrink-0 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex items-center justify-center">
@@ -596,7 +680,7 @@ export function CheckoutView() {
             form="checkout-shipping-form"
             disabled={isBusy}
             whileTap={{ scale: 0.97 }}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container tabular-nums disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container tabular-nums disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {phase === 'creating' ? (
               <>
@@ -619,7 +703,7 @@ export function CheckoutView() {
 
           <Link
             href="/cart"
-            className="w-full text-center rounded-full border border-light-outline-variant py-3 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change"
+            className="w-full min-h-11 inline-flex items-center justify-center text-center rounded-full border border-light-outline-variant py-3 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors duration-state-change"
           >
             Back to Cart
           </Link>

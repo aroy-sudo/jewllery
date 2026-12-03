@@ -62,18 +62,18 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
   }
 
   return (
-    <article className="group flex flex-col rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md">
-      <div className="relative aspect-square w-full overflow-hidden rounded bg-light-surface-container-lowest mb-4">
+    <article className="group w-full flex flex-col rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-2.5 sm:p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md">
+      <div className="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded bg-light-surface-container-lowest mb-2.5 sm:mb-4">
         <Link href={`/products/${product.slug}`} className="block w-full h-full">
           <JewelryImage
             src={primaryImage}
             alt={product.title}
-            className="w-full h-full object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-105"
+            className="w-full h-full object-contain p-1.5 sm:p-2 transition-transform duration-700 ease-out lg:group-hover:scale-105"
           />
         </Link>
 
         {!product.inStock && (
-          <span className="absolute top-2 left-2 rounded-full bg-light-on-surface text-light-surface-container-lowest px-3 py-1 font-label text-label-sm uppercase tracking-wider">
+          <span className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 rounded-full bg-light-on-surface text-light-surface-container-lowest px-2 sm:px-3 py-0.5 sm:py-1 font-label text-[10px] sm:text-label-sm uppercase tracking-wider">
             Out of Stock
           </span>
         )}
@@ -88,7 +88,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
           }
           aria-pressed={saved}
           onClick={handleToggleWishlist}
-          className={`absolute top-2 right-2 w-9 h-9 rounded-full bg-light-surface-container-lowest border flex items-center justify-center transition-colors duration-state-change hover:border-light-primary ${
+          className={`absolute top-1.5 right-1.5 sm:top-2 sm:right-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 sm:w-9 sm:h-9 rounded-full bg-light-surface-container-lowest/95 border flex items-center justify-center transition-colors duration-state-change hover:border-light-primary ${
             saved
               ? 'border-light-secondary text-light-secondary'
               : 'border-light-outline-variant text-light-on-surface'
@@ -108,7 +108,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
           </motion.span>
         </motion.button>
 
-        <div className="hidden group-hover:flex group-focus-within:flex absolute inset-x-3 bottom-3 items-center justify-center gap-2">
+        <div className="hidden lg:group-hover:flex lg:group-focus-within:flex absolute inset-x-3 bottom-3 items-center justify-center gap-2">
           <Link
             href={`/products/${product.slug}`}
             className="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 font-label text-label-md text-light-on-surface hover:border-light-primary transition-colors"
@@ -133,27 +133,27 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col gap-1">
+      <div className="flex-1 flex flex-col gap-0.5 sm:gap-1 pt-0.5">
         <Link
           href={`/products/${product.slug}`}
-          className="font-title text-title-md text-light-on-surface hover:text-light-primary transition-colors"
+          className="font-title text-sm sm:text-title-md font-medium line-clamp-2 text-light-on-surface hover:text-light-primary transition-colors"
         >
           {product.title}
         </Link>
-        <p className="font-body text-body-md text-light-on-surface-variant">
+        <p className="font-body text-xs sm:text-body-md text-light-on-surface-variant truncate">
           {product.metalType} · <span className="capitalize">{product.category}</span>
         </p>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
-        <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
+      <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-light-outline-variant flex items-center justify-between gap-1.5 sm:gap-2">
+        <span className="font-mono text-sm sm:text-mono-md text-light-on-surface tabular-nums">
           {formatINR(priceInPaise)}
         </span>
         <motion.button
           type="button"
           whileTap={{ scale: 0.97 }}
           onClick={handleAddToBag}
-          className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-primary-container"
+          className="min-h-9 sm:min-h-0 inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-light-primary text-light-on-primary px-3 sm:px-4 py-1.5 sm:py-2 font-label text-xs sm:text-label-md transition-colors duration-state-change hover:bg-light-primary-container shrink-0"
         >
           {added ? (
             <>

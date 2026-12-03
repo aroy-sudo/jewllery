@@ -126,7 +126,7 @@ export function SizeGuideDrawer({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 font-label text-label-md text-[#7F552D] hover:text-[#566244] underline-offset-4 hover:underline transition-colors"
+        className="min-h-10 inline-flex items-center gap-1.5 font-label text-label-md text-[#7F552D] hover:text-[#566244] underline-offset-4 hover:underline transition-colors"
       >
         <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
         <span>Size &amp; Fit Guide</span>
@@ -156,10 +156,10 @@ export function SizeGuideDrawer({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
-              className="relative z-10 max-w-lg w-full h-full bg-[#FBF9F6] border-l border-[#C6C8BC] flex flex-col overflow-hidden"
+              className="relative z-10 w-full sm:max-w-lg h-[100dvh] bg-[#FBF9F6] border-l border-[#C6C8BC] flex flex-col overflow-hidden overscroll-contain pt-safe pb-safe sm:pt-0 sm:pb-0"
             >
               {/* Drawer Header */}
-              <div className="px-6 py-5 border-b border-[#C6C8BC] flex items-center justify-between gap-4">
+              <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#C6C8BC] flex items-center justify-between gap-4 shrink-0">
                 <div>
                   <span className="font-label text-label-sm uppercase tracking-widest text-[#7F552D] block">
                     Atelier Fit Reference
@@ -172,14 +172,14 @@ export function SizeGuideDrawer({
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close size guide"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#C6C8BC] bg-white text-[#1B1C1A] hover:border-[#566244] transition-colors"
+                  className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#C6C8BC] bg-white text-[#1B1C1A] hover:border-[#566244] transition-colors shrink-0"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Tabs */}
-              <div className="px-6 pt-4 pb-3 border-b border-[#C6C8BC] bg-[#F5F3F0]/60">
+              <div className="px-4 sm:px-6 pt-3.5 sm:pt-4 pb-3 border-b border-[#C6C8BC] bg-[#F5F3F0]/60 shrink-0">
                 <div
                   role="tablist"
                   aria-label="Size guide sections"
@@ -190,7 +190,7 @@ export function SizeGuideDrawer({
                     role="tab"
                     aria-selected={activeTab === 'rings'}
                     onClick={() => setActiveTab('rings')}
-                    className={`rounded-full py-2 font-label text-label-md transition-colors duration-state-change ${
+                    className={`min-h-10 rounded-full py-2 font-label text-label-md transition-colors duration-state-change ${
                       activeTab === 'rings'
                         ? 'bg-[#566244] text-white'
                         : 'text-[#45483F] hover:text-[#1B1C1A]'
@@ -203,7 +203,7 @@ export function SizeGuideDrawer({
                     role="tab"
                     aria-selected={activeTab === 'necklaces'}
                     onClick={() => setActiveTab('necklaces')}
-                    className={`rounded-full py-2 font-label text-label-md transition-colors duration-state-change ${
+                    className={`min-h-10 rounded-full py-2 font-label text-label-md transition-colors duration-state-change ${
                       activeTab === 'necklaces'
                         ? 'bg-[#566244] text-white'
                         : 'text-[#45483F] hover:text-[#1B1C1A]'
@@ -215,7 +215,7 @@ export function SizeGuideDrawer({
               </div>
 
               {/* Body */}
-              <div className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-6">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-5 sm:py-6 flex flex-col gap-5 sm:gap-6">
                 {activeTab === 'rings' ? (
                   <>
                     {/* Interactive Diameter Finder */}
@@ -265,12 +265,12 @@ export function SizeGuideDrawer({
                       </div>
 
                       {/* Matched Reference Card */}
-                      <div className="grid grid-cols-3 gap-3 rounded-lg bg-[#FBF9F6] border border-[#C6C8BC] p-3.5 text-center">
+                      <div className="grid grid-cols-3 gap-2 sm:gap-3 rounded-lg bg-[#FBF9F6] border border-[#C6C8BC] p-3 sm:p-3.5 text-center">
                         <div>
                           <span className="font-label text-[10px] uppercase tracking-wider text-[#7F552D] block">
                             Indian Size
                           </span>
-                          <span className="font-headline text-headline-md text-[#1B1C1A] tabular-nums">
+                          <span className="font-headline text-headline-sm sm:text-headline-md text-[#1B1C1A] tabular-nums">
                             {matchedRing.indianSize}
                           </span>
                         </div>
@@ -278,7 +278,7 @@ export function SizeGuideDrawer({
                           <span className="font-label text-[10px] uppercase tracking-wider text-[#45483F] block">
                             Circumference
                           </span>
-                          <span className="font-mono text-mono-md text-[#1B1C1A] tabular-nums">
+                          <span className="font-mono text-mono-sm sm:text-mono-md text-[#1B1C1A] tabular-nums">
                             {matchedRing.circumferenceMm.toFixed(1)} mm
                           </span>
                         </div>
@@ -286,7 +286,7 @@ export function SizeGuideDrawer({
                           <span className="font-label text-[10px] uppercase tracking-wider text-[#45483F] block">
                             US Size
                           </span>
-                          <span className="font-mono text-mono-md text-[#1B1C1A] tabular-nums">
+                          <span className="font-mono text-mono-sm sm:text-mono-md text-[#1B1C1A] tabular-nums">
                             {matchedRing.usSize}
                           </span>
                         </div>
@@ -294,7 +294,7 @@ export function SizeGuideDrawer({
                     </div>
 
                     {/* Compact Reference Table */}
-                    <div className="rounded-xl bg-white border border-[#C6C8BC] overflow-hidden">
+                    <div className="rounded-xl bg-white border border-[#C6C8BC] overflow-x-auto">
                       <table className="w-full text-left border-collapse">
                         <thead>
                           <tr className="bg-[#F5F3F0] border-b border-[#C6C8BC]">

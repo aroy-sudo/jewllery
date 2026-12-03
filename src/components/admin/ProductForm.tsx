@@ -212,7 +212,7 @@ export function ProductForm({ mode, initialData }: ProductFormProps) {
             value={title}
             onChange={(e) => handleTitleChange(e.target.value)}
             placeholder="e.g., Solis Signet Ring"
-            className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            className="min-h-11 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
           />
           {fieldErrors.title && (
             <p className="font-body text-body-md text-light-error">
@@ -234,7 +234,7 @@ export function ProductForm({ mode, initialData }: ProductFormProps) {
             value={slug}
             onChange={(e) => handleSlugChange(e.target.value)}
             placeholder="auto-generated-from-title"
-            className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-mono text-mono-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            className="min-h-11 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-mono text-base sm:text-mono-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
           />
           <p className="font-mono text-[11px] text-light-on-surface-variant">
             Storefront URL: /products/{slug || 'your-slug'}
@@ -257,7 +257,7 @@ export function ProductForm({ mode, initialData }: ProductFormProps) {
             id="product-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            className="min-h-11 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-base sm:text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
           >
             {CATEGORY_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -283,7 +283,7 @@ export function ProductForm({ mode, initialData }: ProductFormProps) {
             id="product-metal"
             value={metalType}
             onChange={(e) => setMetalType(e.target.value)}
-            className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            className="min-h-11 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-base sm:text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
           >
             {metalOptions.map((option) => (
               <option key={option} value={option}>
@@ -315,13 +315,14 @@ export function ProductForm({ mode, initialData }: ProductFormProps) {
           <input
             id="product-price"
             type="number"
+            inputMode="numeric"
             min="1"
             step="1"
             required
             value={priceInput}
             onChange={(e) => setPriceInput(e.target.value)}
             placeholder="2499"
-            className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            className="min-h-11 rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2.5 font-mono text-base sm:text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
           />
           {fieldErrors.priceInRupees && (
             <p className="font-body text-body-md text-light-error">
@@ -346,7 +347,7 @@ export function ProductForm({ mode, initialData }: ProductFormProps) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Craftsmanship narrative, gemstone details, and proportions..."
-          className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+          className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
         />
         {fieldErrors.description && (
           <p className="font-body text-body-md text-light-error">
@@ -368,7 +369,7 @@ export function ProductForm({ mode, initialData }: ProductFormProps) {
           value={careInstructions}
           onChange={(e) => setCareInstructions(e.target.value)}
           placeholder="e.g., Wipe gently with a dry microfiber cloth after wear..."
-          className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+          className="rounded-lg border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-base sm:text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
         />
         {fieldErrors.careInstructions && (
           <p className="font-body text-body-md text-light-error">

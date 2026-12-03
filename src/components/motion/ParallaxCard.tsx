@@ -16,7 +16,7 @@ export function ParallaxCard({
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)');
+    const mq = window.matchMedia('(min-width: 768px) and (pointer: fine)');
     const update = () => setEnabled(mq.matches);
     update();
     mq.addEventListener('change', update);
