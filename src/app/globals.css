@@ -8,9 +8,88 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-mono: var(--font-spline-mono), monospace;
+  --font-heading: var(--font-playfair), serif;
+  --font-display: var(--font-playfair), serif;
+  --font-headline: var(--font-playfair), serif;
+  --font-title: var(--font-poppins), sans-serif;
+  --font-body: var(--font-poppins), sans-serif;
+  --font-label: var(--font-poppins), sans-serif;
+
+  /* Aurelia Stitch Palette */
+  --color-sand-surface: #C7BFA2;
+  --color-on-sand-surface: #1B1C1A;
+  --color-bronze-accent: #9B6E43;
+  --color-on-bronze-accent: #070707;
+  --color-success: #2E6F40;
+  --color-on-success: #FFFFFF;
+  --color-warning: #8F5B00;
+  --color-on-warning: #FFFFFF;
+  --color-light-primary: #566244;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #6E7B5B;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #7F552D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFC794;
+  --color-light-on-secondary-container: #795129;
+  --color-light-tertiary: #735568;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #FBF9F6;
+  --color-light-on-background: #1B1C1A;
+  --color-light-surface: #FBF9F6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F3F0;
+  --color-light-surface-container: #EFEEEB;
+  --color-light-surface-container-high: #EAE8E5;
+  --color-light-surface-container-highest: #E4E2DF;
+  --color-light-on-surface: #1B1C1A;
+  --color-light-surface-variant: #E2E3D7;
+  --color-light-on-surface-variant: #45483F;
+  --color-light-outline: #76786E;
+  --color-light-outline-variant: #C6C8BC;
+  --color-dark-primary: #BECCA7;
+  --color-dark-on-primary: #29341A;
+  --color-dark-primary-container: #6E7B5B;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #F2BC8A;
+  --color-dark-on-secondary: #492904;
+  --color-dark-secondary-container: #643E18;
+  --color-dark-on-secondary-container: #FFEEE1;
+  --color-dark-tertiary: #E2BCD2;
+  --color-dark-on-tertiary: #42283A;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-background: #131412;
+  --color-dark-on-background: #E4E2DF;
+  --color-dark-surface: #131412;
+  --color-dark-surface-container-lowest: #0E0E0D;
+  --color-dark-surface-container-low: #1B1C1A;
+  --color-dark-surface-container: #1F201E;
+  --color-dark-surface-container-high: #2A2A28;
+  --color-dark-surface-container-highest: #343533;
+  --color-dark-on-surface: #E4E2DF;
+  --color-dark-surface-variant: #45483F;
+  --color-dark-on-surface-variant: #C6C8BC;
+  --color-dark-outline: #909287;
+  --color-dark-outline-variant: #45483F;
+
+  /* Stitch Spacing & Motion */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 72px;
+  --spacing-page-margin: 48px;
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* shadcn / Clerk Tokens */
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,38 +129,38 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: #FBF9F6;
+  --foreground: #1B1C1A;
+  --card: #FFFFFF;
+  --card-foreground: #1B1C1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1B1C1A;
+  --primary: #566244;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F3F0;
+  --secondary-foreground: #1B1C1A;
+  --muted: #EFEEEB;
+  --muted-foreground: #45483F;
+  --accent: #EFEEEB;
+  --accent-foreground: #1B1C1A;
+  --destructive: #BA1A1A;
+  --border: #C6C8BC;
+  --input: #C6C8BC;
+  --ring: #566244;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #F5F3F0;
+  --sidebar-foreground: #1B1C1A;
+  --sidebar-primary: #566244;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EFEEEB;
+  --sidebar-accent-foreground: #1B1C1A;
+  --sidebar-border: #C6C8BC;
+  --sidebar-ring: #566244;
 }
 
 .dark {
@@ -118,14 +197,127 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Aurelia Stitch Typography & Motion Utilities */
+@utility text-display-lg {
+  font-size: 64px;
+  line-height: 70px;
+  letter-spacing: -0.75px;
+  font-weight: 500;
+}
+@utility text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.25px;
+  font-weight: 500;
+}
+@utility text-display-md {
+  font-size: 48px;
+  line-height: 54px;
+  letter-spacing: -0.5px;
+  font-weight: 500;
+}
+@utility text-display-md-mobile {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+  font-weight: 500;
+}
+@utility text-headline-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.25px;
+  font-weight: 500;
+}
+@utility text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+@utility text-headline-md {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+@utility text-headline-sm {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+@utility text-title-lg {
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+@utility text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+}
+@utility text-body-lg {
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+@utility text-body-md {
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+@utility text-label-lg {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.4px;
+  font-weight: 500;
+}
+@utility text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+@utility text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.6px;
+  font-weight: 500;
+}
+@utility text-mono-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+@utility text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  font-weight: 400;
+}
+@utility duration-state-change {
+  transition-duration: 200ms;
+}
+@utility duration-surface-enter {
+  transition-duration: 320ms;
+}
+@utility duration-surface-exit {
+  transition-duration: 180ms;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-light-surface text-light-on-surface font-body;
   }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
   }
 }

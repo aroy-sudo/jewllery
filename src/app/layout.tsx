@@ -1,50 +1,59 @@
-import type { Metadata } from "next";
-import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
-import { shadcn } from "@clerk/ui/themes";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Suspense } from "react";
-import { Button } from "@/components/ui/button";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { ClerkProvider } from '@clerk/nextjs';
+import { shadcn } from '@clerk/ui/themes';
+import { Playfair, Poppins, Spline_Sans_Mono } from 'next/font/google';
+import { MotionProvider } from '@/components/motion/MotionProvider';
+import { StorefrontShell } from '@/components/store/StorefrontShell';
+import './globals.css';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const playfair = Playfair({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-poppins',
+});
+
+const splineSansMono = Spline_Sans_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-spline-mono',
 });
 
 export const metadata: Metadata = {
-  title: "Jewelry Store",
-  description: "Fine jewelry e-commerce store",
+  title: {
+    default: 'Aurelia — Fine Handcrafted Jewellery',
+    template: '%s | Aurelia',
+  },
+  description:
+    'Handcrafted rings, sculptural necklaces, earrings, and bracelets in 18k gold plated, sterling silver, and vermeil finishes.',
+  openGraph: {
+    title: 'Aurelia — Fine Handcrafted Jewellery',
+    description:
+      'Handcrafted rings, sculptural necklaces, earrings, and bracelets in 18k gold plated, sterling silver, and vermeil finishes.',
+    siteName: 'Aurelia',
+    type: 'website',
+    locale: 'en_IN',
+  },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      id="top"
+      className={`${playfair.variable} ${poppins.variable} ${splineSansMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body selection:bg-light-primary selection:text-light-on-primary">
         <ClerkProvider appearance={{ theme: shadcn }}>
-          <header className="flex justify-end items-center p-4 gap-3 h-16 border-b border-border">
-            <Suspense>
-              <Show when="signed-out">
-                <SignInButton>
-                  <Button variant="outline">Sign In</Button>
-                </SignInButton>
-                <SignUpButton>
-                  <Button>Sign Up</Button>
-                </SignUpButton>
-              </Show>
-              <Show when="signed-in">
-                <UserButton />
-              </Show>
-            </Suspense>
-          </header>
-          {children}
+          <MotionProvider>
+            <StorefrontShell>{children}</StorefrontShell>
+          </MotionProvider>
         </ClerkProvider>
       </body>
     </html>
