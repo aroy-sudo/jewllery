@@ -13,11 +13,9 @@ import { formatINR } from '@/lib/format';
 import type { CatalogProduct } from '@/lib/queries/products';
 import { useCartStore } from '@/store/useCartStore';
 
-const HERO_EDITORIAL_ARCH =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDinANXK16VK5_72SxfO8up9PHdUjWS4P0gW5ICTlWBpNFRerKcAbrS8UsJk9r8-ClzoQAlnRVSqwCuLt8wKy5hoQOVStyCHLiUQUOGDBZvNot2zB5PFzMfRlC-mZrjXP5fvcTaVGHjQAsvPiIA8aFemUkHt9AhdMAuxnqrVuEGkFnrfBkdI6Sx2A9R7HuCZNoX5zRtzNg0OZzlRcVgJK6jhfgiEo-nioiQfLnGcofRLwK0X2krY0C7pwIg1heo8dhiKufuqbDe';
+const HERO_EDITORIAL_ARCH = 'aurelia/catalog/hero-editorial-arch';
 
-const FALLBACK_MEDALLION =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDgbvIr7KYMteyTTK0zrMTLsRhUmPtcjJU9v08JqHkvPoPuAx6yxCov6u-vBZaZS8FuffHDHZAaUtZwxXRydcP-TK6JW5CbirEQ7lLaPzJUEBeFeecinHxgvLecmUwLQHBWBjA9-cN8qBDGqcNEBzI8g1QfYlAGt-eLiY9DKysahKwetPP45XNC8ZI0OsawWXYVKLF-J2InBOzc26lMkLmc3VA5KKPJiqOvMdUXAuNHRpLZoYlFZ3qXTv2AnsssuRP2A1vOH74K';
+const FALLBACK_MEDALLION = 'aurelia/catalog/hero-medallion-ring';
 
 export function StitchHero({ featured }: { featured: CatalogProduct[] }) {
   const pieces = featured.slice(0, 3);
@@ -48,7 +46,7 @@ export function StitchHero({ featured }: { featured: CatalogProduct[] }) {
           <div className="relative w-full max-w-[330px] sm:max-w-[440px] mx-auto lg:mx-0">
             <ImageReveal immediate delay={0.1} duration={1.1}>
               <div className="overflow-hidden rounded-t-full rounded-b-md bg-sand-surface border border-light-outline-variant aspect-[4/5] max-h-[52svh] sm:aspect-[3/4] sm:max-h-none">
-                <img
+                <JewelryImage
                   src={HERO_EDITORIAL_ARCH}
                   alt="Model wearing Aurelia 18k gold layered necklaces and solitaire ring"
                   className="w-full h-full object-cover"

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Suspense } from 'react';
+import { JewelryImage } from '@/components/cloudinary/JewelryImage';
 import { FeaturedArrivalsBand } from '@/components/home/FeaturedArrivalsBand';
 import { StitchHero } from '@/components/home/StitchHero';
 import { FadeIn } from '@/components/motion/FadeIn';
@@ -10,16 +11,11 @@ import { RevealText } from '@/components/motion/RevealText';
 import { HomeReviews } from '@/components/store/home-reviews';
 import { getFeaturedProducts } from '@/lib/queries/products';
 
-const DISCOVER_RINGS_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBcSGXQS3Y-QFsY3bGpFki5NcD86HovQlY37UXpItRx4f65k10ro4RT9tITf6BpiaJGsz1omWr9Oefv_VGtEWnBAtwWSvcnP6clTMUQ6NOR_szWg8qF8VLuILbiXIUlviawPBss6BeJSXmozeJ52NVcKxl0hEwpS2q8-SkuqMOn2wJV-vKw5xOO4WVT74RIU45S1BAK65HNXnDOa5Sin2_BxB8P-CbxeXLyB9NufvXFjEahR6sw20VXt66OYdezutN9';
-const DISCOVER_NECKLACES_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCfDThZQJI6ufvCBKxn7FN-uojXQPhuJ6BDPt6fHmdvSemKZt5EKVylQAdG0DBc1kv3RpEvsJNb7E_gsywPTsl7DMaMiMXIhpUoYiNcWbas4jQF4-XSFl0GZQtCO7eToZeasSC6yaX0D8-Z69BNECVOkVJ39LwobSsFk8XpnUkB0sZZEi9Kpfyy8XWNvxQT48eu73aNtaW5ZQmbd7J0-73kvGmn6NS_cq0tcapCeR8ZjsQ_Pt6Hu4Vv8a2QBNA_Ff9JjCzH7Q';
-const DISCOVER_EARRINGS_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDCawUa1-qYeRcyNNnS4ovmrVeUJ56cBsA7zT3706h3JRbQdaZTM64XCDAtlvA5dk6rTGhjfgBMfEKfKWHL4FskSY2yrLTIiFVFZ2mDPh6dAjCNGira6uVIc-79ITioUfEaMLaqFNtg6aG82zjyOtRlsgwtZ55eQaCstInL0paycVMyV0Vt2T7aSMGxq7E5xgZaHWwFCGeeACQK5l3OimmS_kG0XfQKQ_hvoSu9XjbwnCjU3zC8PJMe3hHl-gTWtvUbFcVsRA';
-const HERITAGE_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCj9LBfO140i-1Tq_mevvqdOKAxrDbs_R_1Oyusf5Rt0sI0ui7VPiYOlFLjpauQGvE0SwUT8w5nLV_M8O6E0ED4SBB_htFcHLa8EO5yhZNuXV6Sf07FGvE3yUn12vT-JOL0A__Jt7RGWqCAWUDWR71oykZC191jW-flSfKN-AVT8SC5UZPblbeEIeqyzWKMbiuPWQFHJMf47BRd3NMZ8sQOaRsPB5fkDU6zEb9_tTXtZuie3kSUz1UCpBfXwDUgtsJpbTb4x9tK-oaq';
-const REVIEW_PORTRAIT_IMG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCZwQG2siufYVz4OJt_sU64QbTpacPDciEE3LKXrsj_DWP7Y2N5n-CQ37nf_j0KEWeR0CVxTtUXSi2g9MJ1vWGrLnOtnKeaeYY7gI0qBbM3fQdUyF_F_69dFSOl7OWjqT2rfSuqd-0CPo90hsLQc-W4c5YTcfhvSnHCjAOJyVxY_wHjf46CxFRPFh_5QpBdnFuwvt9S20iMdLukHUG6nKYIqOdksLrbRuDjLWj_5gilg2H-GuxKtJCKfsPfxHAPD3i5lHQfjrT6CVBwhA';
+const DISCOVER_RINGS_IMG = 'aurelia/catalog/discover-rings';
+const DISCOVER_NECKLACES_IMG = 'aurelia/catalog/discover-necklaces';
+const DISCOVER_EARRINGS_IMG = 'aurelia/catalog/discover-earrings';
+const HERITAGE_IMG = 'aurelia/catalog/atelier-heritage';
+const REVIEW_PORTRAIT_IMG = 'aurelia/catalog/review-portrait';
 
 async function HydratedHero() {
   const featured = await getFeaturedProducts(3);
@@ -132,7 +128,7 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div className="sm:col-span-7 order-1 sm:order-2 overflow-hidden rounded-sm bg-sand-surface aspect-[3/4]">
-                    <img
+                    <JewelryImage
                       src={DISCOVER_RINGS_IMG}
                       alt="18k gold and diamond rings"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -152,7 +148,7 @@ export default function HomePage() {
                   className="group grid grid-cols-1 sm:grid-cols-12 gap-6 items-center"
                 >
                   <div className="sm:col-span-7 overflow-hidden rounded-t-full bg-light-surface-container-low aspect-[3/4]">
-                    <img
+                    <JewelryImage
                       src={DISCOVER_NECKLACES_IMG}
                       alt="Fine gold pendant necklaces"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -193,7 +189,7 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div className="sm:col-span-7 order-1 sm:order-2 overflow-hidden rounded-sm bg-sand-surface aspect-[3/4]">
-                    <img
+                    <JewelryImage
                       src={DISCOVER_EARRINGS_IMG}
                       alt="Sculptural gold hoop earrings"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -217,7 +213,7 @@ export default function HomePage() {
           <div className="lg:col-span-6">
             <ImageReveal delay={0.15} duration={1.15}>
               <div className="overflow-hidden rounded-t-full rounded-b-md bg-sand-surface border border-light-outline-variant aspect-[4/3]">
-                <img
+                <JewelryImage
                   src={HERITAGE_IMG}
                   alt="Master jeweller setting a stone by hand in the Aurelia atelier"
                   className="w-full h-full object-cover"
@@ -280,7 +276,7 @@ export default function HomePage() {
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <ImageReveal delay={0.2}>
                 <div className="w-full max-w-[360px] overflow-hidden rounded-t-full rounded-b-md bg-light-surface-container-lowest border border-light-outline-variant aspect-[3/4]">
-                  <img
+                  <JewelryImage
                     src={REVIEW_PORTRAIT_IMG}
                     alt="Portrait of verified Aurelia customer wearing gold necklace and rings"
                     className="w-full h-full object-cover"

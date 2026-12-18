@@ -10,8 +10,7 @@ import type { CatalogProduct } from '@/lib/queries/products';
 import { useCartStore } from '@/store/useCartStore';
 import { useWishlistStore } from '@/store/useWishlistStore';
 
-const FALLBACK_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDgbvIr7KYMteyTTK0zrMTLsRhUmPtcjJU9v08JqHkvPoPuAx6yxCov6u-vBZaZS8FuffHDHZAaUtZwxXRydcP-TK6JW5CbirEQ7lLaPzJUEBeFeecinHxgvLecmUwLQHBWBjA9-cN8qBDGqcNEBzI8g1QfYlAGt-eLiY9DKysahKwetPP45XNC8ZI0OsawWXYVKLF-J2InBOzc26lMkLmc3VA5KKPJiqOvMdUXAuNHRpLZoYlFZ3qXTv2AnsssuRP2A1vOH74K';
+const FALLBACK_IMAGE = 'aurelia/catalog/hero-medallion-ring';
 
 export function ProductCard({ product }: { product: CatalogProduct }) {
   const [mounted, setMounted] = useState(false);
